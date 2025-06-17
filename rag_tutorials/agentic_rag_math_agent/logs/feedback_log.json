@@ -1,0 +1,72 @@
+[
+  {
+    "question": "calculus'u açıkla",
+    "answer": "Calculus, değişim oranlarını ve miktarların birikimini inceleyen bir matematik dalıdır. Türev alma, bir miktarın değişim oranını bulmak için kullanılırken, integral alma belirli bir aralık üzerindeki miktarların birikimini bulmak için kullanılır. Calculus, fizik, mühendislik, ekonomi ve diğer birçok alanda değişim ve hareket içeren problemleri analiz etmek ve çözmek için yaygın olarak kullanılır.",
+    "feedback": "positive"
+  },
+  {
+    "question": "matematikte kaç tane aritmetik işlem vardır",
+    "answer": "Matematikte dört temel aritmetik işlem vardır: toplama, çıkarma, çarpma ve bölme.",
+    "feedback": "positive"
+  },
+  {
+    "question": "matematikte kaç tane aritmetik işlem vardır",
+    "answer": "Tabii! İşte dört temel aritmetik işlemin adım adım açıklaması:\n\n1. Toplama:\n- Toplama, iki veya daha fazla sayıyı birleştirerek toplamlarını bulmaktır.\n- Örneğin, 5 ve 3'ü toplamak istiyorsanız, 5 + 3 olarak yazarsınız.\n- Toplamı bulmak için sayıları birleştirin: 5 + 3 = 8.\n\n2. Çıkarma:\n- Çıkarma, bir sayıdan başka bir sayıyı çıkararak farkı bulmaktır.\n- Örneğin, 9'dan 4'ü çıkarmak istiyorsanız, 9 - 4 olarak yazarsınız.\n- Farkı bulmak için ikinci sayıyı birinciden çıkarın: 9 - 4 = 5.\n\n3. Çarpma:\n- Çarpma, aynı sayının tekrarlı toplamıdır.\n- Örneğin, 3'ü 4 ile çarpmak istiyorsanız, 3 x 4 olarak yazarsınız.\n- Çarpımı bulmak için 3'ü dört kez toplayın: 3 x 4 = 12.\n\n4. Bölme:\n- Bölme, bir sayıyı eşit parçalara ayırma işlemidir.\n- Örneğin, 10'u 2'ye bölmek istiyorsanız, 10 ÷ 2 olarak yazarsınız.\n- Bölümü bulmak için 10'u 2 eşit parçaya bölün: 10 ÷ 2 = 5.\n\nBunlar matematikteki dört temel aritmetik işlemdir. Matematik becerilerinizi geliştirmek için bu işlemleri farklı sayılarla pratik yapın.",
+    "feedback": "positive"
+  },
+  {
+    "question": "sinx'in integralini açıkla",
+    "answer": "sin(x)'in integralini bulmak için sinüs integrali formülünü kullanacağız:\n\n∫sin(x) dx = -cos(x) + C\n\nBurada C, integral sabitidir.\n\nAdım 1: Çözülecek integrali belirleyin\nsin(x)'in integralini bulmaya çalışıyoruz.\n\nAdım 2: sin(x)'in integrali için formülü uygulayın\nFormülü kullanarak:\n\n∫sin(x) dx = -cos(x) + C\n\nAdım 3: İntegral sabitini ekleyin\nİntegral bulurken her zaman integral sabitini eklemeyi unutmayın. Bu durumda, sabit C ile gösterilir.\n\nBu nedenle, sin(x)'in integrali:\n\n∫sin(x) dx = -cos(x) + C\n\nBu, calculus'ta sin(x)'in integrali için temel sonuçtur.",
+    "feedback": "positive"
+  },
+  {
+    "question": "sinx'in integralini açıkla",
+    "answer": "sin(x)'in integrali, integral sabiti eklenmiş -cos(x)'e eşittir.",
+    "feedback": "positive"
+  },
+  {
+    "question": "lineer cebir nedir",
+    "answer": "Lineer cebir, vektör uzayları ve bu uzaylar arasındaki lineer dönüşümlerle ilgilenen bir matematik dalıdır. Çizgiler, düzlemler ve alt uzayların yanı sıra lineer denklem sistemlerini ve çözümlerini inceler.",
+    "feedback": "negative"
+  },
+  {
+    "question": "matematikteki aritmetik işlemleri açıkla",
+    "answer": "Çıkarma, toplama, çarpma ve bölme, matematikte temel aritmetik işlemlerdir. Çıkarma, bir sayıdan başka bir sayıyı çıkarmayı içerirken, toplama iki veya daha fazla sayıyı birleştirir. Çarpma, tekrarlı toplamadır ve bölme, bir sayıyı eşit parçalara ayırma işlemidir. Bu işlemler, sayıları manipüle etmek ve matematiksel denklemleri çözmek için kullanılır.",
+    "feedback": "positive"
+  },
+  {
+    "question": "lineer cebir nedir",
+    "answer": "Lineer cebir, vektör uzayları ve bu uzaylar arasındaki lineer dönüşümlerle ilgilenen bir matematik dalıdır. Çizgiler, düzlemler ve alt uzayların yanı sıra lineer denklem sistemlerini ve çözümlerini inceler.",
+    "feedback": "negative"
+  },
+  {
+    "question": "sinx'in integrali nedir",
+    "answer": "S: sin(x)'in integrali nedir?\nC: Adım 1: sin(x)'in integralinin -cos(x) olduğunu hatırlayın. Adım 2: Yani ∫sin(x) dx = -cos(x) + C.",
+    "feedback": "positive"
+  },
+  {
+    "question": "neden calculus çalışılır",
+    "answer": "Calculus, değişim ve hareketi inceleyen bir matematik dalıdır. Bilim, mühendislik ve ekonomi gibi çeşitli alanlarda, dinamik sistemlerle ilgili problemleri çözmemize yardımcı olduğu için önemlidir.\n\nİşte calculus çalışmanın bazı nedenleri:\n\n1. **Değişimi Modelleme**: Calculus, miktarların zaman içinde nasıl değiştiğini modellememize ve analiz etmemize olanak tanır. Örneğin, bir nesnenin hareket ederken hızının nasıl değiştiğini veya bir türün popülasyonunun zaman içinde nasıl büyüdüğünü anlamamıza yardımcı olur.\n\n2. **Gerçek Dünya Problemlerini Çözme**: Calculus, fizik, mühendislik ve ekonomide karmaşık problemleri çözmek için türevler ve integraller gibi araçlar sağlar. Örneğin, mühendislerin değişken kuvvetlere dayanabilecek yapılar tasarlamasına, ekonomistlerin piyasa trendlerini analiz etmesine ve fizikçilerin doğal olayların davranışını anlamasına yardımcı olur.\n\n3. **Optimizasyon**: Calculus, problemlere optimal çözümler bulmamıza yardımcı olur. Örneğin, işletmede kârı maksimize etmek, üretimde maliyetleri minimize etmek veya bir görevi tamamlamanın en verimli yolunu belirlemek için kullanılabilir.\n\nÖzetle, calculus çalışmak önemlidir çünkü bize çeşitli çalışma alanlarında değişim ve hareket içeren problemleri anlamak ve çözmek için gerekli araçları sağlar.",
+    "feedback": "positive"
+  },
+  {
+    "question": "Denklemi çöz: 3x² - 5x + 2 = 0 Kökleri bulun ve kullanılan yöntemi açıklayın.",
+    "answer": "3x² - 5x + 2 = 0 denklemini çözmek için kuadratik formülü kullanabiliriz. Kuadratik formül, ax² + bx + c = 0 formundaki bir denklem için köklerin şu şekilde verildiğini belirtir:\n\nx = (-b ± √(b² - 4ac)) / 2a\n\nBu durumda, a = 3, b = -5 ve c = 2. Bu değerleri formüle yerleştirerek:\n\nx = (5 ± √((-5)² - 4*3*2)) / 2*3\nx = (5 ± √(25 - 24)) / 6\nx = (5 ± √1) / 6\nx = (5 ± 1) / 6\n\nBöylece, denklemin iki kökü:\nx = (5 + 1) / 6 = 6 / 6 = 1\nx = (5 - 1) / 6 = 4 / 6 = 2/3\n\nBu nedenle, 3x² - 5x + 2 = 0 denkleminin kökleri x = 1 ve x = 2/3'tür.",
+    "feedback": "positive"
+  },
+  {
+    "question": "f(x) = ln(sinx) + ln(tanx) fonksiyonunun (0, π) aralığındaki tanım kümesini bulun.",
+    "answer": "f(x) = ln(sinx) + ln(tanx) fonksiyonunun (0, π) aralığındaki tanım kümesini bulmak için, doğal logaritma fonksiyonu ve ilgili trigonometrik fonksiyonların kısıtlamalarını göz önünde bulundurmalıyız.\n\n1. Doğal logaritma fonksiyonu ln(x), yalnızca pozitif gerçek sayılar için tanımlıdır. Bu nedenle, ln(sinx)'in tanımlı olması için sinx > 0 olmalıdır, bu da (0, π) aralığında sinx = 0 olan noktalar hariç gerçekleşir.\n\n2. Trigonometrik fonksiyon tanx = sinx/cosx, cosx = 0 olduğu x = π/2 noktası hariç tüm gerçek sayılar için tanımlıdır.\n\n3. ln(sinx) ve ln(tanx)'in kısıtlamalarını birleştirerek, f(x)'in (0, π) aralığındaki tanım kümesinin, x = π/2 hariç (0, π) aralığındaki tüm x değerleri olduğunu buluruz.\n\nBu nedenle, f(x) = ln(sinx) + ln(tanx) fonksiyonunun (0, π) aralığındaki tanım kümesi (0, π/2) ∪ (π/2, π)'dir.",
+    "feedback": "positive"
+  },
+  {
+    "question": "f(x) = x³ - 3x + 1 fonksiyonu için f(f(x)) = 0 denkleminin gerçek çözüm sayısı nedir? Seçenekler: (A) 3 (B) 5 (C) 7 (D) 9",
+    "answer": "f(f(x)) = 0 denkleminin gerçek çözüm sayısını bulmak için öncelikle f(x) = x³ - 3x + 1 fonksiyonunun ne anlama geldiğini anlamalıyız.\n\nf(x) = x³ - 3x + 1 fonksiyonu bir kübik fonksiyondur, yani en fazla 3 gerçek kökü vardır. f(x)'in gerçek köklerini bulmak için f(x) = 0 olarak ayarlayıp x için çözeriz:\n\nx³ - 3x + 1 = 0\n\nBu denklemin 1, 2 veya 3 gerçek kökü olabilir. Şimdilik 3 gerçek kökü olduğunu varsayalım.\n\nŞimdi, f(f(x)) = 0 denkleminin gerçek çözüm sayısını bulmalıyız. Bu denklem şu şekilde yeniden yazılabilir:\n\nf(f(x)) = f(x)³ - 3f(x) + 1 = 0\n\nf(x)'in 3 gerçek kökü olduğundan, bu köklerin her biri f(f(x)) = 0 denklemine 3 çözüm katkıda bulunur. Bu nedenle, f(f(x)) = 0 denkleminin toplam gerçek çözüm sayısı 3 * 3 = 9'dur.\n\nBu nedenle, doğru cevap (D) 9'dur, web içeriğinde belirtildiği gibi.",
+    "feedback": "positive"
+  },
+  {
+    "question": "f(x) = ln(sinx) + ln(tanx) fonksiyonunun (0, π) aralığındaki tanım kümesini bulun.",
+    "answer": "f(x) = ln(sinx) + ln(tanx) fonksiyonunun (0, π) aralığındaki tanım kümesini bulmak için, hem ln(sinx) hem de ln(tanx)'in tanımlı olduğu yerleri belirlemeliyiz.\n\n### Adım Adım Açıklama:\n\n1. **Doğal Logaritmanın Anlaşılması:**\n   - Doğal logaritma fonksiyonu ln(y), yalnızca y > 0 için tanımlıdır.\n\n2. **ln(sinx)'in Analizi:**\n   - sinx > 0, (0, π) aralığında gerçekleşir.\n   - Bu nedenle, ln(sinx), (0, π) aralığındaki tüm x değerleri için tanımlıdır.\n\n3. **ln(tanx)'in Analizi:**\n   - tanx = sinx/cosx.\n   - ln(tanx)'in tanımlı olması için tanx > 0 olmalıdır, bu da sinx > 0 ve cosx > 0 anlamına gelir.\n   - cosx > 0, (0, π/2) aralığında gerçekleşir.\n   - tanx, x = π/2'de tanımsızdır çünkü cosx = 0'dır.\n\n4. **Koşulların Birleştirilmesi:**\n   - Hem ln(sinx) hem de ln(tanx), x (0, π/2) ve (π/2, π) aralıklarında tanımlıdır.\n   - x = π/2'de tanx tanımsız olduğundan, x = π/2 tanım kümesinden çıkarılır.\n\n5. **Sonuç:**\n   - f(x) = ln(sinx) + ln(tanx) fonksiyonunun (0, π) aralığındaki tanım kümesi (0, π/2) ∪ (π/2, π)'dir.\n\nBu adım adım analiz, f(x) fonksiyonunun tanım kümesinin gerçekten (0, π/2) ∪ (π/2, π) olduğunu, tanx'in tanımsız olduğu x = π/2 hariç doğrular.",
+    "feedback": "positive"
+  }
+]
