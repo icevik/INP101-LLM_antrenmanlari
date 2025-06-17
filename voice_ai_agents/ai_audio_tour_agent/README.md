@@ -1,68 +1,68 @@
-# 🎧 Self-Guided AI Audio Tour Agent
+# 🎧 Kendi Kendine Rehberlik Eden Yapay Zeka Sesli Tur Ajanı
 
-A conversational voice agent system that generates immersive, self-guided audio tours based on the user’s **location**, **areas of interest**, and **tour duration**. Built on a multi-agent architecture using OpenAI Agents SDK, real-time information retrieval, and expressive TTS for natural speech output.
-
----
-
-## 🚀 Features
-
-### 🎙️ Multi-Agent Architecture
-
-- **Orchestrator Agent**  
-  Coordinates the overall tour flow, manages transitions, and assembles content from all expert agents.
-
-- **History Agent**  
-  Delivers insightful historical narratives with an authoritative voice.
-
-- **Architecture Agent**  
-  Highlights architectural details, styles, and design elements using a descriptive and technical tone.
-
-- **Culture Agent**  
-  Explores local customs, traditions, and artistic heritage with an enthusiastic voice.
-
-- **Culinary Agent**  
-  Describes iconic dishes and food culture in a passionate and engaging tone.
+Kullanıcının **konumuna**, **ilgi alanlarına** ve **tur süresine** göre sürükleyici, kendi kendine rehberlik eden sesli turlar oluşturan konuşma ajanı sistemi. OpenAI Agents SDK, gerçek zamanlı bilgi alımı ve doğal konuşma çıktısı için ifadeli TTS kullanılarak çoklu ajan mimarisi üzerine inşa edilmiştir.
 
 ---
 
-### 📍 Location-Aware Content Generation
+## 🚀 Özellikler
 
-- Dynamic content generation based on user-input **location**
-- Real-time **web search integration** to fetch relevant, up-to-date details
-- Personalized content delivery filtered by user **interest categories**
+### 🎙️ Çoklu Ajan Mimarisi
+
+- **Orkestra Ajanı**  
+  Genel tur akışını koordine eder, geçişleri yönetir ve tüm uzman ajanlardan içerik toplar.
+
+- **Tarih Ajanı**  
+  Otoriter bir sesle içgörülü tarihsel anlatılar sunar.
+
+- **Mimari Ajan**  
+  Açıklayıcı ve teknik bir ton kullanarak mimari detayları, stilleri ve tasarım öğelerini vurgular.
+
+- **Kültür Ajanı**  
+  Coşkulu bir sesle yerel gelenekleri, gelenekleri ve sanatsal mirası keşfeder.
+
+- **Mutfak Ajanı**  
+  Tutkulu ve ilgi çekici bir tonda ikonik yemekleri ve yemek kültürünü anlatır.
 
 ---
 
-### ⏱️ Customizable Tour Duration
+### 📍 Konum Farkındalıklı İçerik Üretimi
 
-- Selectable tour length: **15, 30, or 60 minutes**
-- Time allocations adapt to user interest weights and location relevance
-- Ensures well-paced and proportioned narratives across sections
+- Kullanıcı tarafından girilen **konuma** göre dinamik içerik üretimi
+- İlgili, güncel detayları almak için gerçek zamanlı **web arama entegrasyonu**
+- Kullanıcı **ilgi kategorilerine** göre filtrelenmiş kişiselleştirilmiş içerik sunumu
 
 ---
 
-### 🔊 Expressive Speech Output
+### ⏱️ Özelleştirilebilir Tur Süresi
 
-- High-quality audio generated using **Gpt-4o Mini Audio**
+- Seçilebilir tur uzunluğu: **15, 30 veya 60 dakika**
+- Zaman tahsisleri kullanıcı ilgi ağırlıklarına ve konum ilgisine göre uyarlanır
+- Bölümler arasında iyi tempolu ve orantılı anlatımlar sağlar
 
-### How to get Started?
+---
 
-1. Clone the GitHub repository
+### 🔊 İfadeli Konuşma Çıktısı
+
+- **Gpt-4o Mini Audio** kullanılarak yüksek kaliteli ses üretimi
+
+### Nasıl Başlanır?
+
+1. GitHub deposunu klonlayın
 
 ```bash
 git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
 cd ai_agent_tutorials/ai_audio_tour_agent
 ```
-2. Install the required dependencies:
+2. Gerekli bağımlılıkları yükleyin:
 
 ```bash
 pip install -r requirements.txt
 ```
-3. Get your OpenAI API Key
+3. OpenAI API Anahtarınızı Alın
 
-- Sign up for an [OpenAI account](https://platform.openai.com/) (or the LLM provider of your choice) and obtain your API key.
+- [OpenAI hesabı](https://platform.openai.com/) oluşturun (veya tercih ettiğiniz LLM sağlayıcısı) ve API anahtarınızı alın.
 
-4. Run the Streamlit App
+4. Streamlit Uygulamasını Çalıştırın
 ```bash
 streamlit run ai_audio_tour_agent.py
 ```

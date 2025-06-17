@@ -8,92 +8,92 @@ import logging
 
 logging.basicConfig(level=logging.DEBUG)
 
-# Setting up Streamlit app
-st.title("AI Startup Trend Analysis Agent 📈")
-st.caption("Get the latest trend analysis and startup opportunities based on your topic of interest in a click!.")
+# Streamlit uygulamasını ayarlama
+st.title("AI Startup Trend Analiz Ajanı 📈")
+st.caption("İlgi alanınıza göre en son trend analizi ve startup fırsatlarını tek tıkla alın!")
 
-topic = st.text_input("Enter the area of interest for your Startup:")
-anthropic_api_key = st.sidebar.text_input("Enter Anthropic API Key", type="password")
+topic = st.text_input("Startup'ınız için ilgi alanını girin:")
+anthropic_api_key = st.sidebar.text_input("Anthropic API Anahtarını Girin", type="password")
 
-if st.button("Generate Analysis"):
+if st.button("Analiz Oluştur"):
     if not anthropic_api_key:
-        st.warning("Please enter the required API key.")
+        st.warning("Lütfen gerekli API anahtarını girin.")
     else:
-        with st.spinner("Processing your request..."):
+        with st.spinner("İsteğiniz işleniyor..."):
             try:
-                # Initialize Anthropic model
+                # Anthropic modelini başlatma
                 anthropic_model = Claude(id ="claude-3-5-sonnet-20240620",api_key=anthropic_api_key)
 
-                # Define News Collector Agent - Duckduckgo_search tool enables an Agent to search the web for information.
+                # Haber Toplayıcı Ajanı Tanımlama - Duckduckgo_search aracı, bir Ajanın web'de bilgi aramasını sağlar.
                 search_tool = DuckDuckGoTools(search=True, news=True, fixed_max_results=5)
                 news_collector = Agent(
-                    name="News Collector",
-                    role="Collects recent news articles on the given topic",
+                    name="Haber Toplayıcı",
+                    role="Verilen konu hakkında son haber makalelerini toplar",
                     tools=[search_tool],
                     model=anthropic_model,
-                    instructions=["Gather latest articles on the topic"],
+                    instructions=["Konu hakkında en son makaleleri topla"],
                     show_tool_calls=True,
                     markdown=True,
                 )
 
-                # Define Summary Writer Agent
+                # Özet Yazıcı Ajanı Tanımlama
                 news_tool = Newspaper4kTools(read_article=True, include_summary=True)
                 summary_writer = Agent(
-                    name="Summary Writer",
-                    role="Summarizes collected news articles",
+                    name="Özet Yazıcı",
+                    role="Toplanan haber makalelerini özetler",
                     tools=[news_tool],
                     model=anthropic_model,
-                    instructions=["Provide concise summaries of the articles"],
+                    instructions=["Makalelerin kısa özetlerini sağla"],
                     show_tool_calls=True,
                     markdown=True,
                 )
 
-                # Define Trend Analyzer Agent
+                # Trend Analiz Ajanı Tanımlama
                 trend_analyzer = Agent(
-                    name="Trend Analyzer",
-                    role="Analyzes trends from summaries",
+                    name="Trend Analizci",
+                    role="Özetlerden trendleri analiz eder",
                     model=anthropic_model,
-                    instructions=["Identify emerging trends and startup opportunities"],
+                    instructions=["Yükselen trendleri ve startup fırsatlarını belirle"],
                     show_tool_calls=True,
                     markdown=True,
                 )
 
-                # The multi agent Team setup of phidata:
+                # phidata'nın çoklu ajan takımı kurulumu:
                 agent_team = Agent(
                     agents=[news_collector, summary_writer, trend_analyzer],
                     instructions=[
-                        "First, search DuckDuckGo for recent news articles related to the user's specified topic.",
-                        "Then, provide the collected article links to the summary writer.",
-                        "Important: you must ensure that the summary writer receives all the article links to read.",
-                        "Next, the summary writer will read the articles and prepare concise summaries of each.",
-                        "After summarizing, the summaries will be passed to the trend analyzer.",
-                        "Finally, the trend analyzer will identify emerging trends and potential startup opportunities based on the summaries provided in a detailed Report form so that any young entreprenur can get insane value reading this easily"
+                        "Öncelikle, kullanıcının belirttiği konuyla ilgili son haber makalelerini aramak için DuckDuckGo'yu kullanın.",
+                        "Ardından, toplanan makale bağlantılarını özet yazıcıya sağlayın.",
+                        "Önemli: Özet yazıcının okuması için tüm makale bağlantılarının alındığından emin olmalısınız.",
+                        "Sonra, özet yazıcı makaleleri okuyacak ve her birinin kısa özetlerini hazırlayacak.",
+                        "Özetleme sonrasında, özetler trend analizciye iletilecek.",
+                        "Son olarak, trend analizci, sağlanan özetlere dayanarak yükselen trendleri ve potansiyel startup fırsatlarını, herhangi bir genç girişimcinin kolayca okuyabileceği detaylı bir Rapor formunda belirleyecek."
                     ],
                     show_tool_calls=True,
                     markdown=True,
                 )
 
-                # Executing the workflow
-                # Step 1: Collect news
-                news_response = news_collector.run(f"Collect recent news on {topic}")
+                # İş akışını yürütme
+                # Adım 1: Haberleri topla
+                news_response = news_collector.run(f"{topic} hakkında son haberleri topla")
                 articles = news_response.content
 
-                # Step 2: Summarize articles
-                summary_response = summary_writer.run(f"Summarize the following articles:\n{articles}")
+                # Adım 2: Makaleleri özetle
+                summary_response = summary_writer.run(f"Aşağıdaki makaleleri özetle:\n{articles}")
                 summaries = summary_response.content
 
-                # Step 3: Analyze trends
-                trend_response = trend_analyzer.run(f"Analyze trends from the following summaries:\n{summaries}")
+                # Adım 3: Trendleri analiz et
+                trend_response = trend_analyzer.run(f"Aşağıdaki özetlerden trendleri analiz et:\n{summaries}")
                 analysis = trend_response.content
 
-                # Display results - if incase you want to use this furthur, you can uncomment the below 2 lines to get the summaries too!
-                # st.subheader("News Summaries")
+                # Sonuçları görüntüle - eğer bunu daha fazla kullanmak isterseniz, özetleri almak için aşağıdaki 2 satırı yorum satırından çıkarabilirsiniz!
+                # st.subheader("Haber Özetleri")
                 # # st.write(summaries)
 
-                st.subheader("Trend Analysis and Potential Startup Opportunities")
+                st.subheader("Trend Analizi ve Potansiyel Startup Fırsatları")
                 st.write(analysis)
 
             except Exception as e:
-                st.error(f"An error occurred: {e}")
+                st.error(f"Bir hata oluştu: {e}")
 else:
-    st.info("Enter the topic and API keys, then click 'Generate Analysis' to start.")
+    st.info("Başlamak için konuyu ve API anahtarlarını girin, ardından 'Analiz Oluştur' düğmesine tıklayın.")

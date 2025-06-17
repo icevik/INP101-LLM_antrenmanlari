@@ -1,68 +1,68 @@
-# 🎙️ Customer Support Voice Agent
+# 🎙️ Müşteri Destek Sesli Asistanı
 
-An OpenAI SDK powered customer support agent application that delivers voice-powered responses to questions about your knowledge base using OpenAI's GPT-4o and TTS capabilities. The system crawls through documentation websites with Firecrawl, processes the content into a searchable knowledge base with Qdrant, and provides both text and voice responses to user queries.
+OpenAI SDK destekli, bilgi tabanınız hakkındaki sorulara OpenAI'nin GPT-4 ve TTS yeteneklerini kullanarak sesli yanıtlar veren bir müşteri destek asistanı uygulaması. Sistem, Firecrawl ile dokümantasyon web sitelerini tarar, içeriği Qdrant ile aranabilir bir bilgi tabanına işler ve kullanıcı sorgularına hem metin hem de sesli yanıtlar sağlar.
 
-## Features
+## Özellikler
 
-- Knowledge Base Creation
+- Bilgi Tablosu Oluşturma
 
-  - Crawls documentation websites using Firecrawl
-  - Stores and indexes content using Qdrant vector database
-  - Generates embeddings for semantic search capabilities using FastEmbed
-- **AI Agent Team**
-  - **Documentation Processor**: Analyzes documentation content and generates clear, concise responses to user queries
-  - **TTS Agent**: Converts text responses into natural-sounding speech with appropriate pacing and emphasis
-  - **Voice Customization**: Supports multiple OpenAI TTS voices:
+  - Firecrawl kullanarak dokümantasyon web sitelerini tarar
+  - İçeriği Qdrant vektör veritabanında saklar ve indeksler
+  - FastEmbed kullanarak anlamsal arama yetenekleri için gömme oluşturur
+- **Yapay Zeka Asistan Ekibi**
+  - **Dokümantasyon İşleyici**: Dokümantasyon içeriğini analiz eder ve kullanıcı sorgularına net, özlü yanıtlar üretir
+  - **TTS Asistanı**: Metin yanıtlarını uygun hız ve vurgu ile doğal sesli konuşmaya dönüştürür
+  - **Ses Özelleştirme**: Birden fazla OpenAI TTS sesini destekler:
     - alloy, ash, ballad, coral, echo, fable, onyx, nova, sage, shimmer, verse
 
-- **Interactive Interface**
-  - Clean Streamlit UI with sidebar configuration
-  - Real-time documentation search and response generation
-  - Built-in audio player with download capability
-  - Progress indicators for system initialization and query processing
+- **Etkileşimli Arayüz**
+  - Kenar çubuğu yapılandırması ile temiz Streamlit arayüzü
+  - Gerçek zamanlı dokümantasyon araması ve yanıt üretimi
+  - İndirme özelliği ile yerleşik ses oynatıcı
+  - Sistem başlatma ve sorgu işleme için ilerleme göstergeleri
 
-## How to Run
+## Nasıl Çalıştırılır
 
-1. **Setup Environment**
+1. **Ortam Kurulumu**
    ```bash
-   # Clone the repository
+   # Depoyu klonlayın
    git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
    cd awesome-llm-apps/ai_agent_tutorials/ai_voice_agent_openaisdk
    
-   # Install dependencies
+   # Bağımlılıkları yükleyin
    pip install -r requirements.txt
    ```
 
-2. **Configure API Keys**
-   - Get OpenAI API key from [OpenAI Platform](https://platform.openai.com)
-   - Get Qdrant API key and URL from [Qdrant Cloud](https://cloud.qdrant.io)
-   - Get Firecrawl API key for documentation crawling
+2. **API Anahtarlarını Yapılandırın**
+   - OpenAI API anahtarını [OpenAI Platform](https://platform.openai.com)'dan alın
+   - Qdrant API anahtarı ve URL'sini [Qdrant Cloud](https://cloud.qdrant.io)'dan alın
+   - Dokümantasyon taraması için Firecrawl API anahtarını alın
 
-3. **Run the Application**
+3. **Uygulamayı Çalıştırın**
    ```bash
    streamlit run ai_voice_agent_docs.py
    ```
 
-4. **Use the Interface**
-   - Enter API credentials in the sidebar
-   - Input the documentation URL you want to learn about
-   - Select your preferred voice from the dropdown
-   - Click "Initialize System" to process the documentation
-   - Ask questions and receive both text and voice responses
+4. **Arayüzü Kullanın**
+   - Kenar çubuğuna API kimlik bilgilerini girin
+   - Hakkında bilgi almak istediğiniz dokümantasyon URL'sini girin
+   - Açılır menüden tercih ettiğiniz sesi seçin
+   - Dokümantasyonu işlemek için "Sistemi Başlat"a tıklayın
+   - Sorular sorun ve hem metin hem de sesli yanıtlar alın
 
-## Features in Detail
+## Detaylı Özellikler
 
-- **Knowledge Base Creation**
-  - Builds a searchable knowledge base from your documentation
-  - Preserves document structure and metadata
-  - Supports multiple page crawling (limited to 5 pages per default configuration)
+- **Bilgi Tablosu Oluşturma**
+  - Dokümantasyonunuzdan aranabilir bir bilgi tabanı oluşturur
+  - Belge yapısını ve meta verileri korur
+  - Çoklu sayfa taramasını destekler (varsayılan yapılandırmada sayfa başına 5 sayfa ile sınırlıdır)
 
-- **Vector Search**
-  - Uses FastEmbed for generating embeddings
-  - Semantic search capabilities for finding relevant content
-  - Efficient document retrieval using Qdrant
+- **Vektör Arama**
+  - Gömme oluşturmak için FastEmbed kullanır
+  - İlgili içeriği bulmak için anlamsal arama yetenekleri
+  - Qdrant kullanarak verimli belge alımı
 
-- **Voice Generation**
-  - High-quality text-to-speech using OpenAI's TTS models
-  - Multiple voice options for customization
-  - Natural speech patterns with proper pacing and emphasis
+- **Ses Üretimi**
+  - OpenAI'nin TTS modellerini kullanarak yüksek kaliteli metin-ses dönüşümü
+  - Özelleştirme için birden fazla ses seçeneği
+  - Uygun hız ve vurgu ile doğal konuşma kalıpları

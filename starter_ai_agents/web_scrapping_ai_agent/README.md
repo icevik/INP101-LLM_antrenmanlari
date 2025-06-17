@@ -1,39 +1,39 @@
-## 💻 Web Scrapping AI Agent
-This Streamlit app allows you to scrape a website using OpenAI API and the scrapegraphai library. Simply provide your OpenAI API key, enter the URL of the website you want to scrape, and specify what you want the AI agent to extract from the website.
+## 💻 Web Kazıma AI Ajanı
+Bu Streamlit uygulaması, OpenAI API ve scrapegraphai kütüphanesini kullanarak bir web sitesini kazımanıza olanak tanır. Sadece OpenAI API anahtarınızı girin, kazımak istediğiniz web sitesinin URL'sini girin ve AI ajanının web sitesinden ne çıkarmasını istediğinizi belirtin.
 
-### Features
-- Scrape any website by providing the URL
-- Utilize OpenAI's LLMs (GPT-3.5-turbo or GPT-4) for intelligent scraping
-- Customize the scraping task by specifying what you want the AI agent to extract
+### Özellikler
+- URL sağlayarak herhangi bir web sitesini kazıyabilirsiniz
+- Akıllı kazıma için OpenAI'ın LLM'lerini (GPT-3.5-turbo veya GPT-4) kullanabilirsiniz
+- AI ajanının ne çıkarmasını istediğinizi belirterek kazıma görevini özelleştirebilirsiniz
 
-### How to get Started?
+### Nasıl Başlanır?
 
-1. Clone the GitHub repository
+1. GitHub deposunu klonlayın
 
 ```bash
 git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
 cd awesome-llm-apps/advanced_tools_frameworks/web_scrapping_ai_agent
 ```
-2. Install the required dependencies:
+2. Gerekli bağımlılıkları yükleyin:
 
 ```bash
 pip install -r requirements.txt
 ```
-3. Get your OpenAI API Key
+3. OpenAI API Anahtarınızı Alın
 
-- Sign up for an [OpenAI account](https://platform.openai.com/) (or the LLM provider of your choice) and obtain your API key.
+- [OpenAI hesabı](https://platform.openai.com/) oluşturun (veya tercih ettiğiniz LLM sağlayıcısı) ve API anahtarınızı alın.
 
-4. Run the Streamlit App
+4. Streamlit Uygulamasını Çalıştırın
 ```bash
 streamlit run ai_scrapper.py
 ```
 
-### How it Works?
+### Nasıl Çalışır?
 
-- The app prompts you to enter your OpenAI API key, which is used to authenticate and access the OpenAI language models.
-- You can select the desired language model (GPT-3.5-turbo or GPT-4) for the scraping task.
-- Enter the URL of the website you want to scrape in the provided text input field.
-- Specify what you want the AI agent to extract from the website by entering a user prompt.
-- The app creates a SmartScraperGraph object using the provided URL, user prompt, and OpenAI configuration.
-- The SmartScraperGraph object scrapes the website and extracts the requested information using the specified language model.
-- The scraped results are displayed in the app for you to view
+- Uygulama, OpenAI dil modellerine erişmek ve kimlik doğrulaması yapmak için kullanılan OpenAI API anahtarınızı girmenizi ister.
+- Kazıma görevi için istediğiniz dil modelini (GPT-3.5-turbo veya GPT-4) seçebilirsiniz.
+- Kazımak istediğiniz web sitesinin URL'sini sağlanan metin giriş alanına girin.
+- AI ajanının web sitesinden ne çıkarmasını istediğinizi belirtmek için bir kullanıcı istemi girin.
+- Uygulama, sağlanan URL, kullanıcı istemi ve OpenAI yapılandırmasını kullanarak bir SmartScraperGraph nesnesi oluşturur.
+- SmartScraperGraph nesnesi, belirtilen dil modelini kullanarak web sitesini kazır ve istenen bilgileri çıkarır.
+- Kazınan sonuçlar, görüntülemeniz için uygulamada gösterilir

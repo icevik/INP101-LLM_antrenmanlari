@@ -1,42 +1,42 @@
-## 📈 AI Startup Trend Analysis Agent 
-The AI Startup Trend Analysis Agent is tool for budding entrepreneurs that generates actionable insights by identifying nascent trends, potential market gaps, and growth opportunities in specific sectors. Entrepreneurs can use these data-driven insights to validate ideas, spot market opportunities, and make informed decisions about their startup ventures. It combines Newspaper4k and DuckDuckGo to scan and analyze startup-focused articles and market data. Using Claude 3.5 Sonnet, it processes this information to extract emerging patterns and enable entrepreneurs to identify promising startup opportunities.
+## 📈 AI Startup Trend Analiz Ajanı
+AI Startup Trend Analiz Ajanı, girişimciler için yeni trendleri belirleyen, potansiyel pazar boşluklarını ve büyüme fırsatlarını tespit eden, aksiyona dönüştürülebilir içgörüler üreten bir araçtır. Girişimciler bu veri odaklı içgörüleri kullanarak fikirlerini doğrulayabilir, pazar fırsatlarını tespit edebilir ve startup girişimleri hakkında bilinçli kararlar alabilirler. Newspaper4k ve DuckDuckGo'yu birleştirerek startup odaklı makaleleri ve pazar verilerini tarar ve analiz eder. Claude 3.5 Sonnet kullanarak bu bilgileri işler ve girişimcilerin umut verici startup fırsatlarını belirlemelerini sağlar.
 
+### Özellikler
+- **Kullanıcı Girdisi**: Girişimciler araştırma için ilgilendikleri belirli startup sektörlerini veya teknolojilerini girebilirler.
+- **Haber Toplama**: Bu ajan DuckDuckGo kullanarak son startup haberlerini, fonlama turlarını ve pazar analizlerini toplar.
+- **Özet Oluşturma**: Newspaper4k kullanılarak doğrulanmış bilgilerin özetleri oluşturulur.
+- **Trend Analizi**: Sistem, analiz edilen hikayelerde startup fonlaması, teknoloji benimseme ve pazar fırsatlarındaki yükselen kalıpları belirler.
+- **Streamlit Arayüzü**: Uygulama, kolay etkileşim için Streamlit ile oluşturulmuş kullanıcı dostu bir arayüze sahiptir.
 
-### Features
-- **User Prompt**: Entrepreneurs can input specific startup sectors or technologies of interest for research.
-- **News Collection**: This agent gathers recent startup news, funding rounds, and market analyses using DuckDuckGo.
-- **Summary Generation**: Concise summaries of verified information are generated using Newspaper4k.
-- **Trend Analysis**: The system identifies emerging patterns in startup funding, technology adoption, and market opportunities across analyzed stories.
-- **Streamlit UI**: The application features a user-friendly interface built with Streamlit for easy interaction.
-
-### How to Get Started
-1. **Clone the repository**:
+### Nasıl Başlanır
+1. **Depoyu klonlayın**:
    ```bash
    git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git 
    cd awesome-llm-apps/ai_agent_tutorials/ai_startup_trend_analysis_agent
    ```
 
-2. **Create and activate a virtual environment**:
+2. **Sanal ortam oluşturun ve aktifleştirin**:
    ```bash
-   # For macOS/Linux
+   # macOS/Linux için
    python -m venv venv
    source venv/bin/activate
 
-   # For Windows
+   # Windows için
    python -m venv venv
    .\venv\Scripts\activate
    ```
 
-3. **Install the required packages**:
+3. **Gerekli paketleri yükleyin**:
    ```bash
    pip install -r requirements.txt
    ```
 
-4. **Run the application**:
+4. **Uygulamayı çalıştırın**:
    ```bash
    streamlit run startup_trends_agent.py
    ```
-### Important Note
-- The system specifically uses Claude's API for advanced language processing. You can obtain your Anthropic API key from [Anthropic's website](https://www.anthropic.com/api).
+
+### Önemli Not
+- Sistem gelişmiş dil işleme için özellikle Claude'un API'sini kullanır. Anthropic API anahtarınızı [Anthropic'in web sitesinden](https://www.anthropic.com/api) alabilirsiniz.
 
 

@@ -1,52 +1,52 @@
-## 📰 ➡️ 🎙️ Blog to Podcast Agent
-This is a Streamlit-based application that allows users to convert any blog post into a podcast. The app uses OpenAI's GPT-4 model for summarization, Firecrawl for scraping blog content, and ElevenLabs API for generating audio. Users simply input a blog URL, and the app will generate a podcast episode based on the blog.
+## 📰 ➡️ 🎙️ Blog'dan Podcast'e Dönüştürücü
+Bu, herhangi bir blog yazısını podcast'e dönüştürmenize olanak sağlayan Streamlit tabanlı bir uygulamadır. Uygulama, özetleme için OpenAI'nin GPT-4 modelini, blog içeriğini çekmek için Firecrawl'ı ve ses oluşturmak için ElevenLabs API'sini kullanır. Kullanıcılar sadece bir blog URL'si girer ve uygulama bloga dayalı bir podcast bölümü oluşturur.
 
-## Features
+## Özellikler
 
-- **Blog Scraping**: Scrapes the full content of any public blog URL using Firecrawl API.
+- **Blog Kazıma**: Firecrawl API kullanarak herhangi bir halka açık blog URL'sinin tam içeriğini çeker.
 
-- **Summary Generation**: Creates an engaging and concise summary of the blog (within 2000 characters) using OpenAI GPT-4.
+- **Özet Oluşturma**: OpenAI GPT-4 kullanarak blogun ilgi çekici ve özlü bir özetini oluşturur (2000 karakter içinde).
 
-- **Podcast Generation**: Converts the summary into an audio podcast using the ElevenLabs voice API.
+- **Podcast Oluşturma**: Özeti ElevenLabs ses API'si kullanarak sesli bir podcast'e dönüştürür.
 
-- **API Key Integration**: Requires OpenAI, Firecrawl, and ElevenLabs API keys to function, entered securely via the sidebar.
+- **API Anahtarı Entegrasyonu**: Çalışması için OpenAI, Firecrawl ve ElevenLabs API anahtarları gerektirir, bunlar yan panel üzerinden güvenli bir şekilde girilir.
 
-## Setup
+## Kurulum
 
-### Requirements 
+### Gereksinimler 
 
-1. **API Keys**:
-    - **OpenAI API Key**: Sign up at OpenAI to obtain your API key.
+1. **API Anahtarları**:
+    - **OpenAI API Anahtarı**: API anahtarınızı almak için OpenAI'ye kaydolun.
 
-    - **ElevenLabs API Key**: Get your ElevenLabs API key from ElevenLabs.
+    - **ElevenLabs API Anahtarı**: ElevenLabs'tan ElevenLabs API anahtarınızı alın.
 
-    - **Firecrawl API Key**: Get your Firecrawl API key from Firecrawl.
+    - **Firecrawl API Anahtarı**: Firecrawl'dan Firecrawl API anahtarınızı alın.
 
-2. **Python 3.8+**: Ensure you have Python 3.8 or higher installed.
+2. **Python 3.8+**: Python 3.8 veya daha yüksek bir sürümün yüklü olduğundan emin olun.
 
-### Installation
-1. Clone this repository:
+### Kurulum
+1. Bu depoyu klonlayın:
    ```bash
    git clone https://github.com/Shubhamsaboo/awesome-llm-apps
    cd ai_agent_tutorials/ai_blog_to_podcast_agent
    ```
 
-2. Install the required Python packages:
+2. Gerekli Python paketlerini yükleyin:
    ```bash
    pip install -r requirements.txt
    ```
-### Running the App
+### Uygulamayı Çalıştırma
 
-1. Start the Streamlit app:
+1. Streamlit uygulamasını başlatın:
    ```bash
    streamlit run blog_to_podcast_agent.py
    ```
 
-2. In the app interface:
-    - Enter your OpenAI, ElevenLabs, and Firecrawl API keys in the sidebar.
+2. Uygulama arayüzünde:
+    - Yan panelde OpenAI, ElevenLabs ve Firecrawl API anahtarlarınızı girin.
 
-    - Input the blog URL you want to convert.
+    - Dönüştürmek istediğiniz blog URL'sini girin.
 
-    - Click "🎙️ Generate Podcast".
+    - "🎙️ Podcast Oluştur" düğmesine tıklayın.
 
-    - Listen to the generated podcast or download it.
+    - Oluşturulan podcast'i dinleyin veya indirin.

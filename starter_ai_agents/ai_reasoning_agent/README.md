@@ -1,51 +1,51 @@
-## AI Reasoning Agent
+## AI Akıl Yürütme Ajanı
 
-The AI Reasoning Agent leverages advanced AI models to provide insightful reasoning and decision-making capabilities. This agent is designed to assist users in various analytical tasks by processing information and generating structured outputs.
+AI Akıl Yürütme Ajanı, gelişmiş AI modellerini kullanarak içgörülü akıl yürütme ve karar verme yetenekleri sunar. Bu ajan, bilgileri işleyerek ve yapılandırılmış çıktılar üreterek çeşitli analitik görevlerde kullanıcılara yardımcı olmak üzere tasarlanmıştır.
 
-### Features
-- **Advanced Reasoning**: Utilizes the Ollama model to perform complex reasoning tasks
-- **Interactive Playground**: Provides a user-friendly interface for interacting with the reasoning agent
-- **Markdown Support**: Outputs results in markdown format for easy readability and sharing
-- **Customizable Agent**: Easily configurable to suit different reasoning scenarios
+### Özellikler
+- **Gelişmiş Akıl Yürütme**: Karmaşık akıl yürütme görevlerini gerçekleştirmek için Ollama modelini kullanır
+- **Etkileşimli Oyun Alanı**: Akıl yürütme ajanıyla etkileşim için kullanıcı dostu bir arayüz sunar
+- **Markdown Desteği**: Kolay okunabilirlik ve paylaşım için sonuçları markdown formatında çıktı verir
+- **Özelleştirilebilir Ajan**: Farklı akıl yürütme senaryolarına uyarlanabilir
 
-### How to Get Started
-1. **Clone the repository**:
+### Başlangıç
+1. **Depoyu klonlayın**:
     ```bash
     git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
     cd ai_agent_tutorials/ai_reasoning_agent
     ```
 
-2. **Install the required packages**:
-    #### For Local AI Reasoning Agent
+2. **Gerekli paketleri yükleyin**:
+    #### Yerel AI Akıl Yürütme Ajanı için
     ```bash
     pip install -r requirements.txt
     ```
 
-3. **Run the application**:
+3. **Uygulamayı çalıştırın**:
     ```bash
     python local_ai_reasoning_agent.py
     ```
 
-### Using the Agent
-1. **Access the Playground**:
-    - Open the provided URL to access the interactive playground
-    - The playground allows you to input queries and receive structured reasoning outputs
+### Ajanı Kullanma
+1. **Oyun Alanına Erişim**:
+    - Etkileşimli oyun alanına erişmek için verilen URL'yi açın
+    - Oyun alanı, sorgularınızı girmenize ve yapılandırılmış akıl yürütme çıktıları almanıza olanak tanır
 
-2. **Input Queries**:
-    - Enter your queries in the provided input field
-    - The agent processes the input and provides detailed reasoning and analysis
+2. **Sorgu Girişi**:
+    - Sorgularınızı verilen giriş alanına girin
+    - Ajan girişi işler ve detaylı akıl yürütme ve analiz sağlar
 
-3. **View Results**:
-    - Results are displayed in markdown format
-    - Easily copy and share the outputs for further use
+3. **Sonuçları Görüntüleme**:
+    - Sonuçlar markdown formatında görüntülenir
+    - Çıktıları kolayca kopyalayıp paylaşabilirsiniz
 
-### Features in Detail
-- **Reasoning Capabilities**:
-  - Handles a wide range of analytical tasks
-  - Provides clear and structured outputs
-  - Supports markdown for easy sharing and readability
+### Özellikler Detaylı
+- **Akıl Yürütme Yetenekleri**:
+  - Geniş bir analitik görev yelpazesini ele alır
+  - Net ve yapılandırılmış çıktılar sağlar
+  - Kolay paylaşım ve okunabilirlik için markdown desteği sunar
 
-- **Interactive Interface**:
-  - User-friendly playground for seamless interaction
-  - Real-time processing and output generation
-  - Configurable settings to tailor the agent's behavior
+- **Etkileşimli Arayüz**:
+  - Sorunsuz etkileşim için kullanıcı dostu oyun alanı
+  - Gerçek zamanlı işleme ve çıktı üretimi
+  - Ajanın davranışını özelleştirmek için yapılandırılabilir ayarlar

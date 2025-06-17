@@ -7,8 +7,8 @@ from rich.spinner import Spinner
 
 class Printer:
     """
-    Simple wrapper to stream status updates. Used by the financial bot
-    manager as it orchestrates planning, search and writing.
+    Durum güncellemelerini akışa almak için basit bir sarmalayıcı. Finansal bot
+    yöneticisi tarafından planlama, arama ve yazma işlemlerini düzenlerken kullanılır.
     """
 
     def __init__(self, console: Console) -> None:

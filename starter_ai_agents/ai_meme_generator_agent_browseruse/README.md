@@ -1,51 +1,50 @@
-# 🥸 AI Meme Generator Agent - Browser Use
+# 🥸 AI Meme Oluşturucu Ajan - Tarayıcı Kullanımı
 
-The AI Meme Generator Agent is a powerful browser automation tool that creates memes using AI agents. This app combines multi-LLM capabilities with automated browser interactions to generate memes based on text prompts through direct website manipulation.
+AI Meme Oluşturucu Ajan, yapay zeka ajanları kullanarak meme oluşturan güçlü bir tarayıcı otomasyon aracıdır. Bu uygulama, çoklu LLM yeteneklerini otomatik tarayıcı etkileşimleriyle birleştirerek, doğrudan web sitesi manipülasyonu yoluyla metin komutlarına dayalı memeler oluşturur.
 
-## Features
+## Özellikler
 
-- **Multi-LLM Support**
+- **Çoklu LLM Desteği**
   - Claude 3.5 Sonnet (Anthropic)
   - GPT-4o (OpenAI)
   - Deepseek v3 (Deepseek)
-  - Automatic model switching with API key validation
+  - API anahtarı doğrulaması ile otomatik model değiştirme
 
-- **Browser Automation**:
-  - Direct interaction with imgflip.com meme templates
-  - Automated search for relevant meme formats
-  - Dynamic text insertion for top/bottom captions
-  - Image link extraction from generated memes
+- **Tarayıcı Otomasyonu**:
+  - imgflip.com meme şablonlarıyla doğrudan etkileşim
+  - İlgili meme formatları için otomatik arama
+  - Üst/alt yazılar için dinamik metin ekleme
+  - Oluşturulan memelerden görsel bağlantı çıkarma
 
-- **Smart Generation Workflow**:
-  - Action verb extraction from prompts
-  - Metaphorical template matching
-  - Multi-step quality validation
-  - Automatic retry mechanism for failed generations
+- **Akıllı Oluşturma İş Akışı**:
+  - Komutlardan eylem fiili çıkarma
+  - Metaforik şablon eşleştirme
+  - Çok adımlı kalite doğrulama
+  - Başarısız oluşturmalar için otomatik yeniden deneme mekanizması
 
-- **User-Friendly Interface**:
-  - Model configuration sidebar
-  - API key management
-  - Direct meme preview with clickable links
-  - Responsive error handling
+- **Kullanıcı Dostu Arayüz**:
+  - Model yapılandırma kenar çubuğu
+  - API anahtarı yönetimi
+  - Tıklanabilir bağlantılarla doğrudan meme önizleme
+  - Duyarlı hata işleme
 
+Gerekli API anahtarları:
+- **Anthropic** (Claude için)
+- **Deepseek**
+- **OpenAI** (GPT-4o için)
 
-API keys required:
-- **Anthropic** (for Claude)
-- **Deepseek** 
-- **OpenAI** (for GPT-4o)
+## Nasıl Çalıştırılır
 
-## How to Run
-
-1. **Clone the Repository**:
+1. **Depoyu Klonlayın**:
    ```bash
    git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
    cd ai_agent_tutorials/ai_meme_generator_browseruse
    ```
-2. **Install the dependencies**:
+2. **Bağımlılıkları yükleyin**:
     ```bash
     pip install -r requirements.txt
     ```
-3. **Run the Streamlit app**:
+3. **Streamlit uygulamasını çalıştırın**:
     ```bash
     streamlit run ai_meme_generator.py
     ```

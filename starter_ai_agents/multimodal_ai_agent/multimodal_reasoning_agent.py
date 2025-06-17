@@ -5,58 +5,58 @@ import tempfile
 import os
 
 def main():
-    # Set up the reasoning agent
+    # Akıl yürütme ajanını ayarla
     agent = Agent(
         model=Gemini(id="gemini-2.0-flash-thinking-exp-1219"), 
         markdown=True
     )
 
-    # Streamlit app title
-    st.title("Multimodal Reasoning AI Agent 🧠")
+    # Streamlit uygulama başlığı
+    st.title("Çok Modlu Akıl Yürütme Yapay Zeka Ajanı 🧠")
 
-    # Instruction
+    # Talimat
     st.write(
-        "Upload an image and provide a reasoning-based task for the AI Agent. "
-        "The AI Agent will analyze the image and respond based on your input."
+        "Bir görsel yükleyin ve Yapay Zeka Ajanı için akıl yürütme tabanlı bir görev belirleyin. "
+        "Yapay Zeka Ajanı görseli analiz edecek ve girdinize göre yanıt verecektir."
     )
 
-    # File uploader for image
-    uploaded_file = st.file_uploader("Upload Image", type=["jpg", "jpeg", "png"])
+    # Görsel yükleyici
+    uploaded_file = st.file_uploader("Görsel Yükle", type=["jpg", "jpeg", "png"])
 
     if uploaded_file is not None:
         try:
-            # Save uploaded file to temporary file
+            # Yüklenen dosyayı geçici dosyaya kaydet
             with tempfile.NamedTemporaryFile(delete=False, suffix='.jpg') as tmp_file:
                 tmp_file.write(uploaded_file.getvalue())
                 temp_path = tmp_file.name
 
-            # Display the uploaded image
-            st.image(uploaded_file, caption="Uploaded Image", use_container_width=True)
+            # Yüklenen görseli göster
+            st.image(uploaded_file, caption="Yüklenen Görsel", use_container_width=True)
 
-            # Input for dynamic task
+            # Dinamik görev için giriş
             task_input = st.text_area(
-                "Enter your task/question for the AI Agent:"
+                "Yapay Zeka Ajanı için görevinizi/sorunuzu girin:"
             )
 
-            # Button to process the image and task
-            if st.button("Analyze Image") and task_input:
-                with st.spinner("AI is thinking... 🤖"):
+            # Görseli ve görevi işlemek için düğme
+            if st.button("Görseli Analiz Et") and task_input:
+                with st.spinner("Yapay Zeka düşünüyor... 🤖"):
                     try:
-                        # Call the agent with the dynamic task and image path
+                        # Ajanı dinamik görev ve görsel yolu ile çağır
                         response = agent.run(task_input, images=[temp_path])
                         
-                        # Display the response from the model
-                        st.markdown("### AI Response:")
+                        # Modelden gelen yanıtı göster
+                        st.markdown("### Yapay Zeka Yanıtı:")
                         st.markdown(response.content)
                     except Exception as e:
-                        st.error(f"An error occurred during analysis: {str(e)}")
+                        st.error(f"Analiz sırasında bir hata oluştu: {str(e)}")
                     finally:
-                        # Clean up temp file
+                        # Geçici dosyayı temizle
                         if os.path.exists(temp_path):
                             os.unlink(temp_path)
 
         except Exception as e:
-            st.error(f"An error occurred while processing the image: {str(e)}")
+            st.error(f"Görsel işlenirken bir hata oluştu: {str(e)}")
 
 if __name__ == "__main__":
     main()

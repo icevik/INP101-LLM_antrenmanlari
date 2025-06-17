@@ -10,35 +10,35 @@ if "GOOGLE_API_KEY" not in st.session_state:
     st.session_state.GOOGLE_API_KEY = None
 
 with st.sidebar:
-    st.title("ℹ️ Configuration")
+    st.title("ℹ️ Yapılandırma")
     
     if not st.session_state.GOOGLE_API_KEY:
         api_key = st.text_input(
-            "Enter your Google API Key:",
+            "Google API Anahtarınızı Girin:",
             type="password"
         )
         st.caption(
-            "Get your API key from [Google AI Studio]"
-            "(https://aistudio.google.com/apikey) 🔑"
+            "API anahtarınızı [Google AI Studio]"
+            "(https://aistudio.google.com/apikey) 🔑 adresinden alabilirsiniz."
         )
         if api_key:
             st.session_state.GOOGLE_API_KEY = api_key
-            st.success("API Key saved!")
+            st.success("API Anahtarı kaydedildi!")
             st.rerun()
     else:
-        st.success("API Key is configured")
-        if st.button("🔄 Reset API Key"):
+        st.success("API Anahtarı yapılandırıldı")
+        if st.button("🔄 API Anahtarını Sıfırla"):
             st.session_state.GOOGLE_API_KEY = None
             st.rerun()
     
     st.info(
-        "This tool provides AI-powered analysis of medical imaging data using "
-        "advanced computer vision and radiological expertise."
+        "Bu araç, gelişmiş bilgisayarlı görü ve radyolojik uzmanlık kullanarak "
+        "tıbbi görüntüleme verilerinin AI destekli analizini sağlar."
     )
     st.warning(
-        "⚠DISCLAIMER: This tool is for educational and informational purposes only. "
-        "All analyses should be reviewed by qualified healthcare professionals. "
-        "Do not make medical decisions based solely on this analysis."
+        "⚠UYARI: Bu araç yalnızca eğitim ve bilgilendirme amaçlıdır. "
+        "Tüm analizler, nitelikli sağlık profesyonelleri tarafından gözden geçirilmelidir. "
+        "Tıbbi kararlarınızı yalnızca bu analize dayanarak vermeyin."
     )
 
 medical_agent = Agent(
@@ -51,60 +51,60 @@ medical_agent = Agent(
 ) if st.session_state.GOOGLE_API_KEY else None
 
 if not medical_agent:
-    st.warning("Please configure your API key in the sidebar to continue")
+    st.warning("Devam etmek için lütfen kenar çubuğundan API anahtarınızı yapılandırın")
 
-# Medical Analysis Query
+# Tıbbi Analiz Sorgusu
 query = """
-You are a highly skilled medical imaging expert with extensive knowledge in radiology and diagnostic imaging. Analyze the patient's medical image and structure your response as follows:
+Siz, radyoloji ve tanısal görüntüleme konusunda kapsamlı bilgiye sahip, yüksek becerili bir tıbbi görüntüleme uzmanısınız. Hastanın tıbbi görüntüsünü analiz edin ve yanıtınızı aşağıdaki şekilde yapılandırın:
 
-### 1. Image Type & Region
-- Specify imaging modality (X-ray/MRI/CT/Ultrasound/etc.)
-- Identify the patient's anatomical region and positioning
-- Comment on image quality and technical adequacy
+### 1. Görüntü Türü ve Bölge
+- Görüntüleme modalitesini belirtin (X-ray/MRI/CT/Ultrasound vb.)
+- Hastanın anatomik bölgesini ve pozisyonunu tanımlayın
+- Görüntü kalitesi ve teknik yeterlilik hakkında yorum yapın
 
-### 2. Key Findings
-- List primary observations systematically
-- Note any abnormalities in the patient's imaging with precise descriptions
-- Include measurements and densities where relevant
-- Describe location, size, shape, and characteristics
-- Rate severity: Normal/Mild/Moderate/Severe
+### 2. Temel Bulgular
+- Birincil gözlemleri sistematik olarak listeleyin
+- Hastanın görüntüsündeki anormallikleri kesin açıklamalarla not edin
+- İlgili olduğunda ölçümleri ve yoğunlukları dahil edin
+- Konum, boyut, şekil ve özellikleri açıklayın
+- Şiddeti derecelendirin: Normal/Hafif/Orta/Şiddetli
 
-### 3. Diagnostic Assessment
-- Provide primary diagnosis with confidence level
-- List differential diagnoses in order of likelihood
-- Support each diagnosis with observed evidence from the patient's imaging
-- Note any critical or urgent findings
+### 3. Tanısal Değerlendirme
+- Güven seviyesiyle birlikte birincil tanıyı sağlayın
+- Olasılık sırasına göre ayırıcı tanıları listeleyin
+- Her tanıyı hastanın görüntüsünden gözlemlenen kanıtlarla destekleyin
+- Kritik veya acil bulguları not edin
 
-### 4. Patient-Friendly Explanation
-- Explain the findings in simple, clear language that the patient can understand
-- Avoid medical jargon or provide clear definitions
-- Include visual analogies if helpful
-- Address common patient concerns related to these findings
+### 4. Hasta Dostu Açıklama
+- Bulguları hastanın anlayabileceği basit, net bir dille açıklayın
+- Tıbbi jargonu kullanmaktan kaçının veya net tanımlar sağlayın
+- Yardımcı olursa görsel benzetmeleri dahil edin
+- Bu bulgularla ilgili yaygın hasta endişelerini ele alın
 
-### 5. Research Context
-IMPORTANT: Use the DuckDuckGo search tool to:
-- Find recent medical literature about similar cases
-- Search for standard treatment protocols
-- Provide a list of relevant medical links of them too
-- Research any relevant technological advances
-- Include 2-3 key references to support your analysis
+### 5. Araştırma Bağlamı
+ÖNEMLİ: DuckDuckGo arama aracını kullanarak:
+- Benzer vakalar hakkında güncel tıbbi literatürü bulun
+- Standart tedavi protokollerini arayın
+- Bunların ilgili tıbbi bağlantılarının bir listesini sağlayın
+- İlgili teknolojik gelişmeleri araştırın
+- Analizinizi desteklemek için 2-3 önemli referans dahil edin
 
-Format your response using clear markdown headers and bullet points. Be concise yet thorough.
+Yanıtınızı net markdown başlıkları ve madde işaretleri kullanarak biçimlendirin. Özlü ama kapsamlı olun.
 """
 
-st.title("🏥 Medical Imaging Diagnosis Agent")
-st.write("Upload a medical image for professional analysis")
+st.title("🏥 Tıbbi Görüntüleme Tanı Ajanı")
+st.write("Profesyonel analiz için tıbbi bir görüntü yükleyin")
 
-# Create containers for better organization
+# Daha iyi organizasyon için konteynerler oluşturun
 upload_container = st.container()
 image_container = st.container()
 analysis_container = st.container()
 
 with upload_container:
     uploaded_file = st.file_uploader(
-        "Upload Medical Image",
+        "Tıbbi Görüntü Yükle",
         type=["jpg", "jpeg", "png", "dicom"],
-        help="Supported formats: JPG, JPEG, PNG, DICOM"
+        help="Desteklenen formatlar: JPG, JPEG, PNG, DICOM"
     )
 
 if uploaded_file is not None:
@@ -120,37 +120,37 @@ if uploaded_file is not None:
             
             st.image(
                 resized_image,
-                caption="Uploaded Medical Image",
+                caption="Yüklenen Tıbbi Görüntü",
                 use_container_width=True
             )
             
             analyze_button = st.button(
-                "🔍 Analyze Image",
+                "🔍 Görüntüyü Analiz Et",
                 type="primary",
                 use_container_width=True
             )
     
     with analysis_container:
         if analyze_button:
-            with st.spinner("🔄 Analyzing image... Please wait."):
+            with st.spinner("🔄 Görüntü analiz ediliyor... Lütfen bekleyin."):
                 try:
                     temp_path = "temp_resized_image.png"
                     resized_image.save(temp_path)
                     
-                    # Create AgnoImage object
-                    agno_image = AgnoImage(filepath=temp_path)  # Adjust if constructor differs
+                    # AgnoImage nesnesi oluştur
+                    agno_image = AgnoImage(filepath=temp_path)  # Constructor farklıysa ayarlayın
                     
-                    # Run analysis
+                    # Analizi çalıştır
                     response = medical_agent.run(query, images=[agno_image])
-                    st.markdown("### 📋 Analysis Results")
+                    st.markdown("### 📋 Analiz Sonuçları")
                     st.markdown("---")
                     st.markdown(response.content)
                     st.markdown("---")
                     st.caption(
-                        "Note: This analysis is generated by AI and should be reviewed by "
-                        "a qualified healthcare professional."
+                        "Not: Bu analiz AI tarafından oluşturulmuştur ve "
+                        "nitelikli bir sağlık profesyoneli tarafından gözden geçirilmelidir."
                     )
                 except Exception as e:
-                    st.error(f"Analysis error: {e}")
+                    st.error(f"Analiz hatası: {e}")
 else:
-    st.info("👆 Please upload a medical image to begin analysis")
+    st.info("👆 Analiz başlatmak için lütfen bir tıbbi görüntü yükleyin")

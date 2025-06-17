@@ -7,21 +7,21 @@ from pathlib import Path
 import tempfile
 
 st.set_page_config(
-    page_title="Multimodal AI Agent",
+    page_title="Çok Modlu Yapay Zeka Ajanı",
     page_icon="🧬",
     layout="wide"
 )
 
-st.title("Multimodal AI Agent 🧬")
+st.title("Çok Modlu Yapay Zeka Ajanı 🧬")
 
-# Get Gemini API key from user
-gemini_api_key = st.text_input("Enter your Gemini API Key", type="password")
+# Kullanıcıdan Gemini API anahtarını al
+gemini_api_key = st.text_input("Gemini API Anahtarınızı Girin", type="password")
 
-# Initialize single agent with both capabilities
+# Her iki yeteneğe sahip tek ajanı başlat
 @st.cache_resource
 def initialize_agent(api_key):
     return Agent(
-        name="Multimodal Analyst",
+        name="Çok Modlu Analist",
         model=Gemini(id="gemini-2.0-flash", api_key=api_key),
         markdown=True,
     )
@@ -29,8 +29,8 @@ def initialize_agent(api_key):
 if gemini_api_key:
     agent = initialize_agent(gemini_api_key)
 
-    # File uploader
-    uploaded_file = st.file_uploader("Upload a video file", type=['mp4', 'mov', 'avi'])
+    # Dosya yükleyici
+    uploaded_file = st.file_uploader("Video dosyası yükleyin", type=['mp4', 'mov', 'avi'])
 
     if uploaded_file:
         with tempfile.NamedTemporaryFile(delete=False, suffix='.mp4') as tmp_file:
@@ -40,39 +40,38 @@ if gemini_api_key:
         st.video(video_path)
         
         user_prompt = st.text_area(
-            "What would you like to know?",
-            placeholder="Ask any question related to the video - the AI Agent will analyze it and search the web if needed",
-            help="You can ask questions about the video content and get relevant information from the web"
+            "Ne öğrenmek istersiniz?",
+            placeholder="Video ile ilgili herhangi bir soru sorun - Yapay Zeka Ajanı analiz edecek ve gerekirse web'de arama yapacak",
+            help="Video içeriği hakkında sorular sorabilir ve web'den ilgili bilgileri alabilirsiniz"
         )
         
-        if st.button("Analyze & Research"):
+        if st.button("Analiz Et & Araştır"):
             if not user_prompt:
-                st.warning("Please enter your question.")
+                st.warning("Lütfen sorunuzu girin.")
             else:
                 try:
-                    with st.spinner("Processing video and researching..."):
+                    with st.spinner("Video işleniyor ve araştırılıyor..."):
                         video = Video(filepath=video_path)
                         
                         prompt = f"""
-                        First analyze this video and then answer the following question using both 
-                        the video analysis and web research: {user_prompt}
+                        Önce bu videoyu analiz edin ve ardından aşağıdaki soruyu hem video analizi hem de web araştırması kullanarak yanıtlayın: {user_prompt}
                         
-                        Provide a comprehensive response focusing on practical, actionable information.
+                        Pratik, uygulanabilir bilgilere odaklanan kapsamlı bir yanıt sağlayın.
                         """
                         
                         result = agent.run(prompt, videos=[video])
                         
-                    st.subheader("Result")
+                    st.subheader("Sonuç")
                     st.markdown(result.content)
 
                 except Exception as e:
-                    st.error(f"An error occurred: {str(e)}")
+                    st.error(f"Bir hata oluştu: {str(e)}")
                 finally:
                     Path(video_path).unlink(missing_ok=True)
     else:
-        st.info("Please upload a video to begin analysis.")
+        st.info("Lütfen analiz için bir video yükleyin.")
 else:
-    st.warning("Please enter your Gemini API key to continue.")
+    st.warning("Devam etmek için lütfen Gemini API anahtarınızı girin.")
 
 st.markdown("""
     <style>

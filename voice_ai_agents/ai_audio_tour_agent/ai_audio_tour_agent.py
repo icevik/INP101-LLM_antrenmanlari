@@ -15,9 +15,9 @@ def tts(text):
         model="gpt-4o-mini-tts",
         voice="nova",
         input=text,
-        instructions="""You are a friendly and engaging tour guide. Speak naturally and conversationally, as if you're walking alongside the visitor. 
-        Use a warm, inviting tone throughout. Avoid robotic or formal language. Make the tour feel like a casual conversation with a knowledgeable friend.
-        Use natural transitions between topics and maintain an enthusiastic but relaxed pace."""
+        instructions="""Sen samimi ve ilgi çekici bir tur rehberisin. Sanki ziyaretçiyle birlikte yürüyormuş gibi doğal ve sohbet eder gibi konuş. 
+        Sıcak, davetkar bir ton kullan. Robotik veya resmi dilden kaçın. Turu, bilgili bir arkadaşla rahat bir sohbet gibi hissettir.
+        Konular arasında doğal geçişler yap ve coşkulu ama rahat bir tempo sürdür."""
         )
     response.stream_to_file(speech_file_path)
     return speech_file_path
@@ -29,100 +29,100 @@ def run_async(func, *args, **kwargs):
         loop = asyncio.get_event_loop()
         return loop.run_until_complete(func(*args, **kwargs))
 
-# Set page config for a better UI
+# Daha iyi bir UI için sayfa yapılandırması
 st.set_page_config(
-    page_title="AI Audio Tour Agent",
+    page_title="AI Sesli Tur Rehberi",
     page_icon="🎧",
     layout="wide",
     initial_sidebar_state="collapsed"
 )
 
-# Sidebar for API key
+# API anahtarı için kenar çubuğu
 with st.sidebar:
-    st.title("🔑 Settings")
-    api_key = st.text_input("OpenAI API Key:", type="password")
+    st.title("🔑 Ayarlar")
+    api_key = st.text_input("OpenAI API Anahtarı:", type="password")
     if api_key:
         st.session_state["OPENAI_API_KEY"] = api_key
-        st.success("API key saved!")
+        st.success("API anahtarı kaydedildi!")
 
 set_default_openai_key(api_key)
 
-# Main content
-st.title("🎧 AI Audio Tour Agent")
+# Ana içerik
+st.title("🎧 AI Sesli Tur Rehberi")
 st.markdown("""
     <div class='welcome-card'>
-        <h3>Welcome to your personalized audio tour guide!</h3>
-        <p>I'll help you explore any location with an engaging, natural-sounding tour tailored to your interests.</p>
+        <h3>Kişiselleştirilmiş sesli tur rehberinize hoş geldiniz!</h3>
+        <p>İlgi alanlarınıza göre özelleştirilmiş, doğal sesli, ilgi çekici bir turla herhangi bir yeri keşfetmenize yardımcı olacağım.</p>
     </div>
 """, unsafe_allow_html=True)
 
-# Create a clean layout with cards
+# Kartlarla temiz bir düzen oluştur
 col1, col2 = st.columns([2, 1])
 
 with col1:
-    st.markdown("### 📍 Where would you like to explore?")
-    location = st.text_input("", placeholder="Enter a city, landmark, or location...")
+    st.markdown("### 📍 Nereyi keşfetmek istersiniz?")
+    location = st.text_input("", placeholder="Bir şehir, anıt veya konum girin...")
     
-    st.markdown("### 🎯 What interests you?")
+    st.markdown("### 🎯 Neler ilginizi çekiyor?")
     interests = st.multiselect(
         "",
-        options=["History", "Architecture", "Culinary", "Culture"],
-        default=["History", "Architecture"],
-        help="Select the topics you'd like to learn about"
+        options=["Tarih", "Mimari", "Mutfak", "Kültür"],
+        default=["Tarih", "Mimari"],
+        help="Öğrenmek istediğiniz konuları seçin"
     )
 
 with col2:
-    st.markdown("### ⏱️ Tour Settings")
+    st.markdown("### ⏱️ Tur Ayarları")
     duration = st.slider(
-        "Tour Duration (minutes)",
+        "Tur Süresi (dakika)",
         min_value=5,
         max_value=60,
         value=10,
         step=5,
-        help="Choose how long you'd like your tour to be"
+        help="Turunuzun ne kadar sürmesini istediğinizi seçin"
     )
     
-    st.markdown("### 🎙️ Voice Settings")
+    st.markdown("### 🎙️ Ses Ayarları")
     voice_style = st.selectbox(
-        "Guide's Voice Style",
-        options=["Friendly & Casual", "Professional & Detailed", "Enthusiastic & Energetic"],
-        help="Select the personality of your tour guide"
+        "Rehberin Ses Tarzı",
+        options=["Samimi & Rahat", "Profesyonel & Detaylı", "Coşkulu & Enerjik"],
+        help="Tur rehberinizin kişiliğini seçin"
     )
 
-# Generate Tour Button
-if st.button("🎧 Generate Tour", type="primary"):
+# Tur Oluştur Butonu
+if st.button("🎧 Tur Oluştur", type="primary"):
     if "OPENAI_API_KEY" not in st.session_state:
-        st.error("Please enter your OpenAI API key in the sidebar.")
+        st.error("Lütfen kenar çubuğuna OpenAI API anahtarınızı girin.")
     elif not location:
-        st.error("Please enter a location.")
+        st.error("Lütfen bir konum girin.")
     elif not interests:
-        st.error("Please select at least one interest.")
+        st.error("Lütfen en az bir ilgi alanı seçin.")
     else:
-        with st.spinner(f"Creating your personalized tour of {location}..."):
+        with st.spinner(f"{location} için kişiselleştirilmiş turunuz oluşturuluyor..."):
             mgr = TourManager()
             final_tour = run_async(
                 mgr.run, location, interests, duration
             )
 
-            # Display the tour content in an expandable section
-            with st.expander("📝 Tour Content", expanded=True):
+            # Tur içeriğini genişletilebilir bir bölümde göster
+            with st.expander("📝 Tur İçeriği", expanded=True):
                 st.markdown(final_tour)
             
-            # Add a progress bar for audio generation
-            with st.spinner("🎙️ Generating audio tour..."):
+            # Ses oluşturma için ilerleme çubuğu ekle
+            with st.spinner("🎙️ Sesli tur oluşturuluyor..."):
                 progress_bar = st.progress(0)
                 tour_audio = tts(final_tour)
                 progress_bar.progress(100)
             
-            # Display audio player with custom styling
-            st.markdown("### 🎧 Listen to Your Tour")
+            # Özel stil ile ses oynatıcıyı göster
+            st.markdown("### 🎧 Turunuzu Dinleyin")
             st.audio(tour_audio, format="audio/mp3")
             
-            # Add download button for the audio
+            # Ses için indirme butonu ekle
             with open(tour_audio, "rb") as file:
                 st.download_button(
-                    label="📥 Download Audio Tour",
+                    label="📥 Sesli Turu İndir",
                     data=file,
-                    file_name=f"{location.lower().replace(' ', '_')}_tour.mp3",
+                    file_name=f"{location.lower().replace(' ', '_')}_tur.mp3",
                     mime="audio/mp3"
                 )

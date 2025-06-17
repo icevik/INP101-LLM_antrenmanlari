@@ -40,7 +40,7 @@ def init_session_state():
 
 def sidebar_config():
     with st.sidebar:
-        st.title("🔑 Configuration")
+        st.title("🔑 Yapılandırma")
         st.markdown("---")
         
         st.session_state.qdrant_url = st.text_input(
@@ -49,39 +49,39 @@ def sidebar_config():
             type="password"
         )
         st.session_state.qdrant_api_key = st.text_input(
-            "Qdrant API Key",
+            "Qdrant API Anahtarı",
             value=st.session_state.qdrant_api_key,
             type="password"
         )
         st.session_state.firecrawl_api_key = st.text_input(
-            "Firecrawl API Key",
+            "Firecrawl API Anahtarı",
             value=st.session_state.firecrawl_api_key,
             type="password"
         )
         st.session_state.openai_api_key = st.text_input(
-            "OpenAI API Key",
+            "OpenAI API Anahtarı",
             value=st.session_state.openai_api_key,
             type="password"
         )
         
         st.markdown("---")
         st.session_state.doc_url = st.text_input(
-            "Documentation URL",
+            "Dokümantasyon URL",
             value=st.session_state.doc_url,
             placeholder="https://docs.example.com"
         )
         
         st.markdown("---")
-        st.markdown("### 🎤 Voice Settings")
+        st.markdown("### 🎤 Ses Ayarları")
         voices = ["alloy", "ash", "ballad", "coral", "echo", "fable", "onyx", "nova", "sage", "shimmer", "verse"]
         st.session_state.selected_voice = st.selectbox(
-            "Select Voice",
+            "Ses Seçin",
             options=voices,
             index=voices.index(st.session_state.selected_voice),
-            help="Choose the voice for the audio response"
+            help="Sesli yanıt için ses seçin"
         )
         
-        if st.button("Initialize System", type="primary"):
+        if st.button("Sistemi Başlat", type="primary"):
             if all([
                 st.session_state.qdrant_url,
                 st.session_state.qdrant_api_key,
@@ -92,21 +92,21 @@ def sidebar_config():
                 progress_placeholder = st.empty()
                 with progress_placeholder.container():
                     try:
-                        st.markdown("🔄 Setting up Qdrant connection...")
+                        st.markdown("🔄 Qdrant bağlantısı kuruluyor...")
                         client, embedding_model = setup_qdrant_collection(
                             st.session_state.qdrant_url,
                             st.session_state.qdrant_api_key
                         )
                         st.session_state.client = client
                         st.session_state.embedding_model = embedding_model
-                        st.markdown("✅ Qdrant setup complete!")
+                        st.markdown("✅ Qdrant kurulumu tamamlandı!")
                         
-                        st.markdown("🔄 Crawling documentation pages...")
+                        st.markdown("🔄 Dokümantasyon sayfaları taranıyor...")
                         pages = crawl_documentation(
                             st.session_state.firecrawl_api_key,
                             st.session_state.doc_url
                         )
-                        st.markdown(f"✅ Crawled {len(pages)} documentation pages!")
+                        st.markdown(f"✅ {len(pages)} dokümantasyon sayfası tarandı!")
                         
                         store_embeddings(
                             client,
@@ -122,12 +122,12 @@ def sidebar_config():
                         st.session_state.tts_agent = tts_agent
                         
                         st.session_state.setup_complete = True
-                        st.success("✅ System initialized successfully!")
+                        st.success("✅ Sistem başarıyla başlatıldı!")
                         
                     except Exception as e:
-                        st.error(f"Error during setup: {str(e)}")
+                        st.error(f"Kurulum sırasında hata: {str(e)}")
             else:
-                st.error("Please fill in all the required fields!")
+                st.error("Lütfen tüm gerekli alanları doldurun!")
 
 def setup_qdrant_collection(qdrant_url: str, qdrant_api_key: str, collection_name: str = "docs_embeddings"):
     client = QdrantClient(url=qdrant_url, api_key=qdrant_api_key)
@@ -217,26 +217,26 @@ def setup_agents(openai_api_key: str):
     os.environ["OPENAI_API_KEY"] = openai_api_key
     
     processor_agent = Agent(
-        name="Documentation Processor",
-        instructions="""You are a helpful documentation assistant. Your task is to:
-        1. Analyze the provided documentation content
-        2. Answer the user's question clearly and concisely
-        3. Include relevant examples when available
-        4. Cite the source URLs when referencing specific content
-        5. Keep responses natural and conversational
-        6. Format your response in a way that's easy to speak out loud""",
+        name="Dokümantasyon İşleyici",
+        instructions="""Sen yardımcı bir dokümantasyon asistanısın. Görevin:
+        1. Verilen dokümantasyon içeriğini analiz et
+        2. Kullanıcının sorusunu net ve öz bir şekilde yanıtla
+        3. Mümkünse ilgili örnekleri dahil et
+        4. Belirli içeriğe referans verirken kaynak URL'lerini belirt
+        5. Yanıtları doğal ve konuşma tarzında tut
+        6. Yanıtını yüksek sesle okunması kolay bir şekilde biçimlendir""",
         model="gpt-4o"
     )
 
     tts_agent = Agent(
-        name="Text-to-Speech Agent",
-        instructions="""You are a text-to-speech agent. Your task is to:
-        1. Convert the processed documentation response into natural speech
-        2. Maintain proper pacing and emphasis
-        3. Handle technical terms clearly
-        4. Keep the tone professional but friendly
-        5. Use appropriate pauses for better comprehension
-        6. Ensure the speech is clear and well-articulated""",
+        name="Metin-Ses Dönüştürücü",
+        instructions="""Sen bir metin-ses dönüştürücüsün. Görevin:
+        1. İşlenmiş dokümantasyon yanıtını doğal konuşmaya dönüştür
+        2. Uygun hız ve vurgulamayı koru
+        3. Teknik terimleri net bir şekilde ele al
+        4. Tonu profesyonel ama arkadaşça tut
+        5. Daha iyi anlaşılma için uygun duraklamalar kullan
+        6. Konuşmanın net ve iyi telaffuz edildiğinden emin ol""",
         model="gpt-4o-mini-tts"
     )
     
@@ -263,19 +263,19 @@ async def process_query(
         search_results = search_response.points if hasattr(search_response, 'points') else []
         
         if not search_results:
-            raise Exception("No relevant documents found in the vector database")
+            raise Exception("Vektör veritabanında ilgili doküman bulunamadı")
         
-        context = "Based on the following documentation:\n\n"
+        context = "Aşağıdaki dokümantasyona dayanarak:\n\n"
         for result in search_results:
             payload = result.payload
             if not payload:
                 continue
-            url = payload.get('url', 'Unknown URL')
+            url = payload.get('url', 'Bilinmeyen URL')
             content = payload.get('content', '')
-            context += f"From {url}:\n{content}\n\n"
+            context += f"{url} adresinden:\n{content}\n\n"
         
-        context += f"\nUser Question: {query}\n\n"
-        context += "Please provide a clear, concise answer that can be easily spoken out loud."
+        context += f"\nKullanıcı Sorusu: {query}\n\n"
+        context += "Lütfen yüksek sesle okunması kolay, net ve öz bir yanıt verin."
         
         processor_result = await Runner.run(processor_agent, context)
         processor_response = processor_result.final_output
@@ -303,7 +303,7 @@ async def process_query(
             "text_response": processor_response,
             "tts_instructions": tts_response,
             "audio_path": audio_path,
-            "sources": [r.payload.get("url", "Unknown URL") for r in search_results if r.payload],
+            "sources": [r.payload.get("url", "Bilinmeyen URL") for r in search_results if r.payload],
             "query_details": {
                 "vector_size": len(query_embedding),
                 "results_found": len(search_results),
@@ -320,7 +320,7 @@ async def process_query(
 
 def run_streamlit():
     st.set_page_config(
-        page_title="Customer Support Voice Agent",
+        page_title="Müşteri Destek Sesli Asistanı",
         page_icon="🎙️",
         layout="wide"
     )
@@ -328,24 +328,24 @@ def run_streamlit():
     init_session_state()
     sidebar_config()
     
-    st.title("🎙️ Customer Support Voice Agent")
+    st.title("🎙️ Müşteri Destek Sesli Asistanı")
     st.markdown("""
-    Get OpenAI SDK voice-powered answers to your documentation questions! Simply:
-    1. Configure your API keys in the sidebar
-    2. Enter the documentation URL you want to learn about or have questions about
-    3. Ask your question below and get both text and voice responses
+    OpenAI SDK dokümantasyonu hakkında sesli yanıtlar alın! Basitçe:
+    1. Kenar çubuğundan API anahtarlarınızı yapılandırın
+    2. Hakkında bilgi almak veya soru sormak istediğiniz dokümantasyon URL'sini girin
+    3. Aşağıdan sorunuzu sorun ve hem metin hem de sesli yanıtlar alın
     """)
     
     query = st.text_input(
-        "What would you like to know about the documentation?",
-        placeholder="e.g., How do I authenticate API requests?",
+        "Dokümantasyon hakkında ne öğrenmek istersiniz?",
+        placeholder="Örn: API isteklerini nasıl doğrularım?",
         disabled=not st.session_state.setup_complete
     )
     
     if query and st.session_state.setup_complete:
-        with st.status("Processing your query...", expanded=True) as status:
+        with st.status("Sorgunuz işleniyor...", expanded=True) as status:
             try:
-                st.markdown("🔄 Searching documentation and generating response...")
+                st.markdown("🔄 Dokümantasyon aranıyor ve yanıt oluşturuluyor...")
                 result = asyncio.run(process_query(
                     query,
                     st.session_state.client,
@@ -357,37 +357,37 @@ def run_streamlit():
                 ))
                 
                 if result["status"] == "success":
-                    status.update(label="✅ Query processed!", state="complete")
+                    status.update(label="✅ Sorgu işlendi!", state="complete")
                     
-                    st.markdown("### Response:")
+                    st.markdown("### Yanıt:")
                     st.write(result["text_response"])
                     
                     if "audio_path" in result:
-                        st.markdown(f"### 🔊 Audio Response (Voice: {st.session_state.selected_voice})")
+                        st.markdown(f"### 🔊 Sesli Yanıt (Ses: {st.session_state.selected_voice})")
                         st.audio(result["audio_path"], format="audio/mp3", start_time=0)
                         
                         with open(result["audio_path"], "rb") as audio_file:
                             audio_bytes = audio_file.read()
                             st.download_button(
-                                label="📥 Download Audio Response",
+                                label="📥 Sesli Yanıtı İndir",
                                 data=audio_bytes,
                                 file_name=f"voice_response_{st.session_state.selected_voice}.mp3",
                                 mime="audio/mp3"
                             )
                     
-                    st.markdown("### Sources:")
+                    st.markdown("### Kaynaklar:")
                     for source in result["sources"]:
                         st.markdown(f"- {source}")
                 else:
-                    status.update(label="❌ Error processing query", state="error")
-                    st.error(f"Error: {result.get('error', 'Unknown error occurred')}")
+                    status.update(label="❌ Sorgu işlenirken hata oluştu", state="error")
+                    st.error(f"Hata: {result.get('error', 'Bilinmeyen bir hata oluştu')}")
                     
             except Exception as e:
-                status.update(label="❌ Error processing query", state="error")
-                st.error(f"Error processing query: {str(e)}")
+                status.update(label="❌ Sorgu işlenirken hata oluştu", state="error")
+                st.error(f"Sorgu işlenirken hata: {str(e)}")
     
     elif not st.session_state.setup_complete:
-        st.info("👈 Please configure the system using the sidebar first!")
+        st.info("👈 Lütfen önce kenar çubuğunu kullanarak sistemi yapılandırın!")
 
 if __name__ == "__main__":
     run_streamlit()

@@ -1,41 +1,41 @@
-# 📊 AI Data Visualization Agent
-A Streamlit application that acts as your personal data visualization expert, powered by LLMs. Simply upload your dataset and ask questions in natural language - the AI agent will analyze your data, generate appropriate visualizations, and provide insights through a combination of charts, statistics, and explanations.
+# 📊 AI Veri Görselleştirme Ajanı
+LLM'ler tarafından desteklenen, kişisel veri görselleştirme uzmanınız olarak çalışan bir Streamlit uygulaması. Veri setinizi yükleyin ve doğal dilde sorular sorun - AI ajanı verilerinizi analiz edecek, uygun görselleştirmeler oluşturacak ve grafikler, istatistikler ve açıklamalar aracılığıyla içgörüler sunacaktır.
 
-## Features
-#### Natural Language Data Analysis
-- Ask questions about your data in plain English
-- Get instant visualizations and statistical analysis
-- Receive explanations of findings and insights
-- Interactive follow-up questioning
+## Özellikler
+#### Doğal Dil Veri Analizi
+- Verileriniz hakkında düz İngilizce ile sorular sorun
+- Anında görselleştirmeler ve istatistiksel analizler alın
+- Bulgular ve içgörüler hakkında açıklamalar alın
+- İnteraktif takip soruları
 
-#### Intelligent Visualization Selection
-- Automatic choice of appropriate chart types
-- Dynamic visualization generation
-- Statistical visualization support
-- Custom plot formatting and styling
+#### Akıllı Görselleştirme Seçimi
+- Otomatik uygun grafik türü seçimi
+- Dinamik görselleştirme oluşturma
+- İstatistiksel görselleştirme desteği
+- Özel grafik biçimlendirme ve stil
 
-#### Multi-Model AI Support
-- Meta-Llama 3.1 405B for complex analysis
-- DeepSeek V3 for detailed insights
-- Qwen 2.5 7B for quick analysis
-- Meta-Llama 3.3 70B for advanced queries
+#### Çoklu Model AI Desteği
+- Karmaşık analizler için Meta-Llama 3.1 405B
+- Detaylı içgörüler için DeepSeek V3
+- Hızlı analiz için Qwen 2.5 7B
+- Gelişmiş sorgular için Meta-Llama 3.3 70B
 
-## How to Run
+## Nasıl Çalıştırılır
 
-Follow the steps below to set up and run the application:
-- Before anything else, Please get a free Together AI API Key here: https://api.together.ai/signin
-- Get a free E2B API Key here: https://e2b.dev/ ; https://e2b.dev/docs/legacy/getting-started/api-key
+Uygulamayı kurmak ve çalıştırmak için aşağıdaki adımları izleyin:
+- Her şeyden önce, ücretsiz Together AI API Anahtarı alın: https://api.together.ai/signin
+- Ücretsiz E2B API Anahtarı alın: https://e2b.dev/ ; https://e2b.dev/docs/legacy/getting-started/api-key
 
-1. **Clone the Repository**
+1. **Depoyu Klonlayın**
    ```bash
    git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
    cd ai_agent_tutorials/ai_data_visualisation_agent
    ```
-2. **Install the dependencies**
+2. **Bağımlılıkları Yükleyin**
     ```bash
     pip install -r requirements.txt
     ```
-3. **Run the Streamlit app**
+3. **Streamlit uygulamasını çalıştırın**
     ```bash
     streamlit run ai_data_visualisation_agent.py
     ```

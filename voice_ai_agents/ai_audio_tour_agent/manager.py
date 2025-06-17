@@ -10,17 +10,17 @@ from rich.console import Console
 from agents import Runner, RunResult, custom_span, gen_trace_id, trace
 
 from agent import History, historical_agent
-from agent import Culinary,culinary_agent
-from agent import Culture,culture_agent
-from agent import Architecture,architecture_agent
+from agent import Culinary, culinary_agent
+from agent import Culture, culture_agent
+from agent import Architecture, architecture_agent
 from agent import Planner, planner_agent
 from agent import FinalTour, orchestrator_agent
 from printer import Printer
 
 
-class TourManager:
+class TurYoneticisi:
     """
-    Orchestrates the full flow
+    Tüm akışı yönetir
     """
 
     def __init__(self) -> None:
@@ -29,28 +29,28 @@ class TourManager:
 
     async def run(self, query: str, interests: list, duration: str) -> None:
         trace_id = gen_trace_id()
-        with trace("Tour Research trace", trace_id=trace_id):
+        with trace("Tur Araştırma izi", trace_id=trace_id):
             self.printer.update_item(
                 "trace_id",
-                "View trace: https://platform.openai.com/traces/{}".format(trace_id),
+                "İzi görüntüle: https://platform.openai.com/traces/{}".format(trace_id),
                 is_done=True,
                 hide_checkmark=True,
             )
-            self.printer.update_item("start", "Starting tour research...", is_done=True)
+            self.printer.update_item("start", "Tur araştırması başlatılıyor...", is_done=True)
             
-            # Get plan based on selected interests
+            # Seçilen ilgi alanlarına göre plan al
             planner = await self._get_plan(query, interests, duration)
             
-            # Initialize research results
+            # Araştırma sonuçlarını başlat
             research_results = {}
             
-            # Calculate word limits based on duration
-            # Assuming average speaking rate of 150 words per minute
+            # Süreye göre kelime limitlerini hesapla
+            # Dakikada ortalama 150 kelime konuşma hızı varsayılıyor
             words_per_minute = 150
             total_words = int(duration) * words_per_minute
             words_per_section = total_words // len(interests)
             
-            # Only research selected interests
+            # Sadece seçilen ilgi alanlarını araştır
             if "Architecture" in interests:
                 research_results["architecture"] = await self._get_architecture(query, interests, words_per_section)
             
@@ -63,7 +63,7 @@ class TourManager:
             if "Culture" in interests:
                 research_results["culture"] = await self._get_culture(query, interests, words_per_section)
             
-            # Get final tour with only selected interests
+            # Sadece seçilen ilgi alanlarıyla final turu al
             final_tour = await self._get_final_tour(
                 query, 
                 interests, 
@@ -74,10 +74,10 @@ class TourManager:
             self.printer.update_item("final_report", "", is_done=True)
             self.printer.end()
 
-        # Build final tour content based on selected interests
+        # Seçilen ilgi alanlarına göre final tur içeriğini oluştur
         sections = []
         
-        # Add selected interest sections without headers
+        # Başlıklar olmadan seçilen ilgi alanı bölümlerini ekle
         if "Architecture" in interests:
             sections.append(final_tour.architecture)
         if "History" in interests:
@@ -87,111 +87,111 @@ class TourManager:
         if "Culinary" in interests:
             sections.append(final_tour.culinary)
         
-        # Format final tour with natural transitions
+        # Doğal geçişlerle final turu formatla
         final = ""
         for i, content in enumerate(sections):
             if i > 0:
-                final += "\n\n"  # Add spacing between sections
+                final += "\n\n"  # Bölümler arasına boşluk ekle
             final += content
             
         return final
         
     async def _get_plan(self, query: str, interests: list, duration: str) -> Planner:
-        self.printer.update_item("Planner", "Planning your personalized tour...")
+        self.printer.update_item("Planner", "Kişiselleştirilmiş turunuz planlanıyor...")
         result = await Runner.run(
             planner_agent, 
             "Query: {} Interests: {} Duration: {}".format(query, ', '.join(interests), duration)
         )
         self.printer.update_item(
             "Planner",
-            "Completed planning",
+            "Planlama tamamlandı",
             is_done=True,
         )
         return result.final_output_as(Planner)
     
     async def _get_history(self, query: str, interests: list, word_limit: int) -> History:
-        self.printer.update_item("History", "Researching historical highlights...")
+        self.printer.update_item("History", "Tarihi önemli noktalar araştırılıyor...")
         result = await Runner.run(
             historical_agent, 
-            "Query: {} Interests: {} Word Limit: {} - {}\n\nInstructions: Create engaging historical content for an audio tour. Focus on interesting stories and personal connections. Make it conversational and include specific details that would be interesting to hear while walking. Include specific locations and landmarks where possible. The content should be approximately {} words when spoken at a natural pace.".format(query, ', '.join(interests), word_limit, word_limit + 20, word_limit)
+            "Query: {} Interests: {} Word Limit: {} - {}\n\nInstructions: Sesli tur için ilgi çekici tarihi içerik oluştur. İlginç hikayelere ve kişisel bağlantılara odaklan. Konuşma tarzında ol ve yürürken duyulması ilginç olacak spesifik detaylar ekle. Mümkün olduğunca spesifik lokasyonlar ve önemli yerler ekle. İçerik doğal bir hızda konuşulduğunda yaklaşık {} kelime olmalı.".format(query, ', '.join(interests), word_limit, word_limit + 20, word_limit)
         )
         self.printer.update_item(
             "History",
-            "Completed history research",
+            "Tarih araştırması tamamlandı",
             is_done=True,
         )
         return result.final_output_as(History)
 
     async def _get_architecture(self, query: str, interests: list, word_limit: int):
-        self.printer.update_item("Architecture", "Exploring architectural wonders...")
+        self.printer.update_item("Architecture", "Mimari harikalar keşfediliyor...")
         result = await Runner.run(
             architecture_agent, 
-            "Query: {} Interests: {} Word Limit: {} - {}\n\nInstructions: Create engaging architectural content for an audio tour. Focus on visual descriptions and interesting design details. Make it conversational and include specific buildings and their unique features. Describe what visitors should look for and why it matters. The content should be approximately {} words when spoken at a natural pace.".format(query, ', '.join(interests), word_limit, word_limit + 20, word_limit)
+            "Query: {} Interests: {} Word Limit: {} - {}\n\nInstructions: Sesli tur için ilgi çekici mimari içerik oluştur. Görsel açıklamalara ve ilginç tasarım detaylarına odaklan. Konuşma tarzında ol ve spesifik binaları ve benzersiz özelliklerini ekle. Ziyaretçilerin neye bakması gerektiğini ve neden önemli olduğunu açıkla. İçerik doğal bir hızda konuşulduğunda yaklaşık {} kelime olmalı.".format(query, ', '.join(interests), word_limit, word_limit + 20, word_limit)
         )
         self.printer.update_item(
             "Architecture",
-            "Completed architecture research",
+            "Mimari araştırması tamamlandı",
             is_done=True,
         )
         return result.final_output_as(Architecture)
     
     async def _get_culinary(self, query: str, interests: list, word_limit: int):
-        self.printer.update_item("Culinary", "Discovering local flavors...")
+        self.printer.update_item("Culinary", "Yerel lezzetler keşfediliyor...")
         result = await Runner.run(
             culinary_agent, 
-            "Query: {} Interests: {} Word Limit: {} - {}\n\nInstructions: Create engaging culinary content for an audio tour. Focus on local specialties, food history, and interesting stories about restaurants and dishes. Make it conversational and include specific recommendations. Describe the flavors and cultural significance of the food. The content should be approximately {} words when spoken at a natural pace.".format(query, ', '.join(interests), word_limit, word_limit + 20, word_limit)
+            "Query: {} Interests: {} Word Limit: {} - {}\n\nInstructions: Sesli tur için ilgi çekici mutfak içeriği oluştur. Yerel özelliklere, yemek tarihine ve restoranlar ve yemekler hakkında ilginç hikayelere odaklan. Konuşma tarzında ol ve spesifik öneriler ekle. Yemeklerin lezzetlerini ve kültürel önemini açıkla. İçerik doğal bir hızda konuşulduğunda yaklaşık {} kelime olmalı.".format(query, ', '.join(interests), word_limit, word_limit + 20, word_limit)
         )
         self.printer.update_item(
             "Culinary",
-            "Completed culinary research",
+            "Mutfak araştırması tamamlandı",
             is_done=True,
         )
         return result.final_output_as(Culinary)
     
     async def _get_culture(self, query: str, interests: list, word_limit: int):
-        self.printer.update_item("Culture", "Exploring cultural highlights...")
+        self.printer.update_item("Culture", "Kültürel önemli noktalar keşfediliyor...")
         result = await Runner.run(
             culture_agent, 
-            "Query: {} Interests: {} Word Limit: {} - {}\n\nInstructions: Create engaging cultural content for an audio tour. Focus on local traditions, arts, and community life. Make it conversational and include specific cultural venues and events. Describe the atmosphere and significance of cultural landmarks. The content should be approximately {} words when spoken at a natural pace.".format(query, ', '.join(interests), word_limit, word_limit + 20, word_limit)
+            "Query: {} Interests: {} Word Limit: {} - {}\n\nInstructions: Sesli tur için ilgi çekici kültürel içerik oluştur. Yerel geleneklere, sanata ve toplum yaşamına odaklan. Konuşma tarzında ol ve spesifik kültürel mekanları ve etkinlikleri ekle. Kültürel önemli yerlerin atmosferini ve önemini açıkla. İçerik doğal bir hızda konuşulduğunda yaklaşık {} kelime olmalı.".format(query, ', '.join(interests), word_limit, word_limit + 20, word_limit)
         )
         self.printer.update_item(
             "Culture",
-            "Completed culture research",
+            "Kültür araştırması tamamlandı",
             is_done=True,
         )
         return result.final_output_as(Culture)
     
     async def _get_final_tour(self, query: str, interests: list, duration: float, research_results: dict):
-        self.printer.update_item("Final Tour", "Creating your personalized tour...")
+        self.printer.update_item("Final Tour", "Kişiselleştirilmiş turunuz oluşturuluyor...")
         
-        # Build content sections based on selected interests
+        # Seçilen ilgi alanlarına göre içerik bölümlerini oluştur
         content_sections = []
         for interest in interests:
             if interest.lower() in research_results:
                 content_sections.append(research_results[interest.lower()].output)
         
-        # Calculate total words based on duration
-        # Assuming average speaking rate of 150 words per minute
+        # Süreye göre toplam kelime sayısını hesapla
+        # Dakikada ortalama 150 kelime konuşma hızı varsayılıyor
         words_per_minute = 150
         total_words = int(duration) * words_per_minute
         
-        # Create the prompt with proper string formatting
+        # Uygun string formatlamasıyla prompt oluştur
         prompt = (
             "Query: {}\n"
-            "Selected Interests: {}\n"
-            "Total Tour Duration (in minutes): {}\n"
-            "Target Word Count: {}\n\n"
-            "Content Sections:\n{}\n\n"
-            "Instructions: Create a natural, conversational audio tour that focuses only on the selected interests. "
-            "Make it feel like a friendly guide walking alongside the visitor, sharing interesting stories and insights. "
-            "Use natural transitions between topics and maintain an engaging but relaxed pace. "
-            "Include specific locations and landmarks where possible. "
-            "Add natural pauses and transitions as if walking between locations. "
-            "Use phrases like 'as we walk', 'look to your left', 'notice how', etc. "
-            "Make it interactive and engaging, as if the guide is actually there with the visitor. "
-            "Start with a warm welcome and end with a natural closing thought. "
-            "The total content should be approximately {} words when spoken at a natural pace of 150 words per minute. "
-            "This will ensure the tour lasts approximately {} minutes."
+            "Seçilen İlgi Alanları: {}\n"
+            "Toplam Tur Süresi (dakika): {}\n"
+            "Hedef Kelime Sayısı: {}\n\n"
+            "İçerik Bölümleri:\n{}\n\n"
+            "Instructions: Sadece seçilen ilgi alanlarına odaklanan doğal, konuşma tarzında bir sesli tur oluştur. "
+            "Ziyaretçinin yanında yürüyen, ilginç hikayeler ve içgörüler paylaşan arkadaş canlısı bir rehber gibi hissettir. "
+            "Konular arasında doğal geçişler kullan ve ilgi çekici ama rahat bir hız koru. "
+            "Mümkün olduğunca spesifik lokasyonlar ve önemli yerler ekle. "
+            "Lokasyonlar arasında yürürken olduğu gibi doğal duraklamalar ve geçişler ekle. "
+            "'yürürken', 'solunuza bakın', 'nasıl olduğuna dikkat edin' gibi ifadeler kullan. "
+            "Rehber gerçekten ziyaretçinin yanındaymış gibi interaktif ve ilgi çekici yap. "
+            "Sıcak bir karşılama ile başla ve doğal bir kapanış düşüncesiyle bitir. "
+            "Toplam içerik doğal bir hızda konuşulduğunda yaklaşık {} kelime olmalı. "
+            "Bu, turun yaklaşık {} dakika sürmesini sağlayacak."
         ).format(
             query,
             ', '.join(interests),
@@ -209,7 +209,7 @@ class TourManager:
         
         self.printer.update_item(
             "Final Tour",
-            "Completed Final Tour Guide Creation",
+            "Final Tur Rehberi Oluşturma Tamamlandı",
             is_done=True,
         )
         return result.final_output_as(FinalTour)

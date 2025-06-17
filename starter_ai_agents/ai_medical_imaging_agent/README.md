@@ -1,66 +1,66 @@
-# 🩻 Medical Imaging Diagnosis Agent
+# 🩻 Tıbbi Görüntüleme Tanı Ajanı
 
-A Medical Imaging Diagnosis Agent build on agno powered by Gemini 2.0 Flash that provides AI-assisted analysis of medical images of various scans. The agent acts as a medical imaging diagnosis expert to analyze various types of medical images and videos, providing detailed diagnostic insights and explanations.
+Gemini 2.0 Flash tarafından desteklenen, çeşitli tıbbi görüntülerin AI destekli analizini sağlayan bir Tıbbi Görüntüleme Tanı Ajanı. Ajan, çeşitli tıbbi görüntüleri ve videoları analiz ederek detaylı tanısal içgörüler ve açıklamalar sunan bir tıbbi görüntüleme tanı uzmanı olarak hareket eder.
 
-## Features
+## Özellikler
 
-- **Comprehensive Image Analysis**
-  - Image Type Identification (X-ray, MRI, CT scan, ultrasound)
-  - Anatomical Region Detection
-  - Key Findings and Observations
-  - Potential Abnormalities Detection
-  - Image Quality Assessment
-  - Research and Reference
+- **Kapsamlı Görüntü Analizi**
+  - Görüntü Tipi Tanımlama (X-ray, MRI, CT taraması, ultrason)
+  - Anatomik Bölge Tespiti
+  - Temel Bulgular ve Gözlemler
+  - Olası Anormalliklerin Tespiti
+  - Görüntü Kalitesi Değerlendirmesi
+  - Araştırma ve Referans
 
-## How to Run
+## Nasıl Çalıştırılır
 
-1. **Setup Environment**
+1. **Ortam Kurulumu**
    ```bash
-   # Clone the repository
+   # Depoyu klonlayın
    git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
    cd ai_agent_tutorials/ai_medical_imaging_agent
 
-   # Install dependencies
+   # Bağımlılıkları yükleyin
    pip install -r requirements.txt
    ```
 
-2. **Configure API Keys**
-   - Get Google API key from [Google AI Studio](https://aistudio.google.com)
+2. **API Anahtarlarını Yapılandırın**
+   - [Google AI Studio](https://aistudio.google.com)'dan Google API anahtarı alın
 
-3. **Run the Application**
+3. **Uygulamayı Çalıştırın**
    ```bash
    streamlit run ai_medical_imaging.py
    ```
 
-## Analysis Components
+## Analiz Bileşenleri
 
-- **Image Type and Region**
-  - Identifies imaging modality
-  - Specifies anatomical region
+- **Görüntü Tipi ve Bölge**
+  - Görüntüleme modalitesini tanımlar
+  - Anatomik bölgeyi belirtir
 
-- **Key Findings**
-  - Systematic listing of observations
-  - Detailed appearance descriptions
-  - Abnormality highlighting
+- **Temel Bulgular**
+  - Sistematik gözlem listesi
+  - Detaylı görünüm açıklamaları
+  - Anormallik vurgulaması
 
-- **Diagnostic Assessment**
-  - Potential diagnoses ranking
-  - Differential diagnoses
-  - Severity assessment
+- **Tanısal Değerlendirme**
+  - Olası tanıların sıralanması
+  - Ayırıcı tanılar
+  - Şiddet değerlendirmesi
 
-- **Patient-Friendly Explanations**
-  - Simplified terminology
-  - Detailed first-principles explanations
-  - Visual reference points
+- **Hasta Dostu Açıklamalar**
+  - Basitleştirilmiş terminoloji
+  - Detaylı temel prensip açıklamaları
+  - Görsel referans noktaları
 
-## Notes
+## Notlar
 
-- Uses Gemini 2.0 Flash for analysis
-- Requires stable internet connection
-- Free API usage costs -  1,500 free requests per day by google!
-- For educational and development purposes only
-- Not a replacement for professional medical diagnosis
+- Analiz için Gemini 2.0 Flash kullanır
+- Stabil internet bağlantısı gerektirir
+- Ücretsiz API kullanım maliyeti - Google tarafından günlük 1.500 ücretsiz istek!
+- Sadece eğitim ve geliştirme amaçlıdır
+- Profesyonel tıbbi tanının yerine geçmez
 
-## Disclaimer
+## Sorumluluk Reddi
 
-This tool is for educational and informational purposes only. All analyses should be reviewed by qualified healthcare professionals. Do not make medical decisions based solely on this analysis.
+Bu araç sadece eğitim ve bilgilendirme amaçlıdır. Tüm analizler nitelikli sağlık profesyonelleri tarafından gözden geçirilmelidir. Sadece bu analize dayanarak tıbbi kararlar vermeyin.

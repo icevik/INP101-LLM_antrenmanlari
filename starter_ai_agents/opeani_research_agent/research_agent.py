@@ -16,31 +16,31 @@ from agents import (
 
 from pydantic import BaseModel
 
-# Load environment variables
+# Çevre değişkenlerini yükle
 load_dotenv()
 
-# Set up page configuration
+# Sayfa yapılandırmasını ayarla
 st.set_page_config(
-    page_title="OpenAI Researcher Agent",
+    page_title="OpenAI Araştırma Ajanı",
     page_icon="📰",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
-# Make sure API key is set
+# API anahtarının ayarlandığından emin ol
 if not os.environ.get("OPENAI_API_KEY"):
-    st.error("Please set your OPENAI_API_KEY environment variable")
+    st.error("Lütfen OPENAI_API_KEY çevre değişkenini ayarlayın")
     st.stop()
 
-# App title and description
-st.title("📰 OpenAI Researcher Agent")
-st.subheader("Powered by OpenAI Agents SDK")
+# Uygulama başlığı ve açıklaması
+st.title("📰 OpenAI Araştırma Ajanı")
+st.subheader("OpenAI Agents SDK ile Güçlendirilmiş")
 st.markdown("""
-This app demonstrates the power of OpenAI's Agents SDK by creating a multi-agent system 
-that researches news topics and generates comprehensive research reports.
+Bu uygulama, OpenAI'nin Agents SDK'sının gücünü, haber konularını araştıran ve kapsamlı araştırma raporları oluşturan 
+çoklu ajan sistemi oluşturarak gösterir.
 """)
 
-# Define data models
+# Veri modellerini tanımla
 class ResearchPlan(BaseModel):
     topic: str
     search_queries: list[str]
@@ -53,38 +53,38 @@ class ResearchReport(BaseModel):
     sources: list[str]
     word_count: int
 
-# Custom tool for saving facts found during research
+# Araştırma sırasında bulunan gerçekleri kaydetmek için özel araç
 @function_tool
 def save_important_fact(fact: str, source: str = None) -> str:
-    """Save an important fact discovered during research.
+    """Araştırma sırasında keşfedilen önemli bir gerçeği kaydet.
     
     Args:
-        fact: The important fact to save
-        source: Optional source of the fact
+        fact: Kaydedilecek önemli gerçek
+        source: Gerçeğin isteğe bağlı kaynağı
     
     Returns:
-        Confirmation message
+        Onay mesajı
     """
     if "collected_facts" not in st.session_state:
         st.session_state.collected_facts = []
     
     st.session_state.collected_facts.append({
         "fact": fact,
-        "source": source or "Not specified",
+        "source": source or "Belirtilmedi",
         "timestamp": datetime.now().strftime("%H:%M:%S")
     })
     
-    return f"Fact saved: {fact}"
+    return f"Gerçek kaydedildi: {fact}"
 
-# Define the agents
+# Ajanları tanımla
 research_agent = Agent(
-    name="Research Agent",
-    instructions="You are a research assistant. Given a search term, you search the web for that term and"
-    "produce a concise summary of the results. The summary must 2-3 paragraphs and less than 300"
-    "words. Capture the main points. Write succintly, no need to have complete sentences or good"
-    "grammar. This will be consumed by someone synthesizing a report, so its vital you capture the"
-    "essence and ignore any fluff. Do not include any additional commentary other than the summary"
-    "itself.",
+    name="Araştırma Ajanı",
+    instructions="Sen bir araştırma asistanısın. Verilen bir arama terimi için web'de arama yap ve"
+    "sonuçların kısa bir özetini oluştur. Özet 2-3 paragraf ve 300 kelimeden az olmalı."
+    "Ana noktaları yakala. Kısa yaz, tam cümlelere veya iyi bir dilbilgisine gerek yok. Bu,"
+    "bir rapor sentezleyen biri tarafından tüketilecek, bu yüzden özü yakalamak ve gereksiz"
+    "şeyleri görmezden gelmek çok önemli. Özetin kendisi dışında herhangi bir ek yorum"
+    "yapma.",
     model="gpt-4o-mini",
     tools=[
         WebSearchTool(),
@@ -93,31 +93,31 @@ research_agent = Agent(
 )
 
 editor_agent = Agent(
-    name="Editor Agent",
-    handoff_description="A senior researcher who writes comprehensive research reports",
-    instructions="You are a senior researcher tasked with writing a cohesive report for a research query. "
-    "You will be provided with the original query, and some initial research done by a research "
-    "assistant.\n"
-    "You should first come up with an outline for the report that describes the structure and "
-    "flow of the report. Then, generate the report and return that as your final output.\n"
-    "The final output should be in markdown format, and it should be lengthy and detailed. Aim "
-    "for 5-10 pages of content, at least 1000 words.",
+    name="Editör Ajanı",
+    handoff_description="Kapsamlı araştırma raporları yazan kıdemli bir araştırmacı",
+    instructions="Sen bir araştırma sorgusu için tutarlı bir rapor yazmakla görevli kıdemli bir araştırmacısın. "
+    "Sana orijinal sorgu ve bir araştırma asistanı tarafından yapılan bazı başlangıç araştırmaları "
+    "sağlanacak.\n"
+    "Önce raporun yapısını ve akışını açıklayan bir taslak oluşturmalısın. Ardından, raporu "
+    "oluştur ve bunu son çıktın olarak döndür.\n"
+    "Son çıktı markdown formatında olmalı ve uzun ve detaylı olmalı. En az 1000 kelime, "
+    "5-10 sayfa içerik hedefle.",
     model="gpt-4o-mini",
     output_type=ResearchReport,
 )
 
 triage_agent = Agent(
-    name="Triage Agent",
-    instructions="""You are the coordinator of this research operation. Your job is to:
-    1. Understand the user's research topic
-    2. Create a research plan with the following elements:
-       - topic: A clear statement of the research topic
-       - search_queries: A list of 3-5 specific search queries that will help gather information
-       - focus_areas: A list of 3-5 key aspects of the topic to investigate
-    3. Hand off to the Research Agent to collect information
-    4. After research is complete, hand off to the Editor Agent who will write a comprehensive report
+    name="Triaj Ajanı",
+    instructions="""Sen bu araştırma operasyonunun koordinatörüsün. Görevin:
+    1. Kullanıcının araştırma konusunu anlamak
+    2. Aşağıdaki öğeleri içeren bir araştırma planı oluşturmak:
+       - topic: Araştırma konusunun net bir ifadesi
+       - search_queries: Bilgi toplamaya yardımcı olacak 3-5 özel arama sorgusu listesi
+       - focus_areas: Araştırılacak konunun 3-5 temel yönü listesi
+    3. Bilgi toplamak için Araştırma Ajanına devretmek
+    4. Araştırma tamamlandıktan sonra, kapsamlı bir rapor yazacak olan Editör Ajanına devretmek
     
-    Make sure to return your plan in the expected structured format with topic, search_queries, and focus_areas.
+    Planını topic, search_queries ve focus_areas ile beklenen yapılandırılmış formatta döndürdüğünden emin ol.
     """,
     handoffs=[
         handoff(research_agent),
@@ -127,21 +127,21 @@ triage_agent = Agent(
     output_type=ResearchPlan,
 )
 
-# Create sidebar for input and controls
+# Giriş ve kontroller için kenar çubuğu oluştur
 with st.sidebar:
-    st.header("Research Topic")
+    st.header("Araştırma Konusu")
     user_topic = st.text_input(
-        "Enter a topic to research:",
+        "Araştırılacak bir konu girin:",
     )
     
-    start_button = st.button("Start Research", type="primary", disabled=not user_topic)
+    start_button = st.button("Araştırmayı Başlat", type="primary", disabled=not user_topic)
     
     st.divider()
-    st.subheader("Example Topics")
+    st.subheader("Örnek Konular")
     example_topics = [
-        "What are the best cruise lines in USA for first-time travelers who have never been on a cruise?",
-        "What are the best affordable espresso machines for someone upgrading from a French press?",
-        "What are the best off-the-beaten-path destinations in India for a first-time solo traveler?"
+        "ABD'de ilk kez gemi yolculuğu yapacaklar için en iyi gemi şirketleri nelerdir?",
+        "Fransız presinden yükseltme yapan biri için en iyi uygun fiyatlı espresso makineleri nelerdir?",
+        "Hindistan'da ilk kez yalnız seyahat eden biri için en iyi keşfedilmemiş destinasyonlar nelerdir?"
     ]
     
     for topic in example_topics:
@@ -149,10 +149,10 @@ with st.sidebar:
             user_topic = topic
             start_button = True
 
-# Main content area with two tabs
-tab1, tab2 = st.tabs(["Research Process", "Report"])
+# İki sekme ile ana içerik alanı
+tab1, tab2 = st.tabs(["Araştırma Süreci", "Rapor"])
 
-# Initialize session state for storing results
+# Sonuçları saklamak için oturum durumunu başlat
 if "conversation_id" not in st.session_state:
     st.session_state.conversation_id = str(uuid.uuid4().hex[:16])
 if "collected_facts" not in st.session_state:
@@ -162,9 +162,9 @@ if "research_done" not in st.session_state:
 if "report_result" not in st.session_state:
     st.session_state.report_result = None
 
-# Main research function
+# Ana araştırma fonksiyonu
 async def run_research(topic):
-    # Reset state for new research
+    # Yeni araştırma için durumu sıfırla
     st.session_state.collected_facts = []
     st.session_state.research_done = False
     st.session_state.report_result = None
@@ -172,21 +172,21 @@ async def run_research(topic):
     with tab1:
         message_container = st.container()
         
-    # Create error handling container
+    # Hata işleme konteynerı oluştur
     error_container = st.empty()
         
-    # Create a trace for the entire workflow
-    with trace("News Research", group_id=st.session_state.conversation_id):
-        # Start with the triage agent
+    # Tüm iş akışı için bir iz oluştur
+    with trace("Haber Araştırması", group_id=st.session_state.conversation_id):
+        # Triaj ajanı ile başla
         with message_container:
-            st.write("🔍 **Triage Agent**: Planning research approach...")
+            st.write("🔍 **Triaj Ajanı**: Araştırma yaklaşımı planlanıyor...")
         
         triage_result = await Runner.run(
             triage_agent,
-            f"Research this topic thoroughly: {topic}. This research will be used to create a comprehensive research report."
+            f"Bu konuyu kapsamlı bir şekilde araştır: {topic}. Bu araştırma kapsamlı bir araştırma raporu oluşturmak için kullanılacak."
         )
         
-        # Check if the result is a ResearchPlan object or a string
+        # Sonucun bir ResearchPlan nesnesi mi yoksa bir string mi olduğunu kontrol et
         if hasattr(triage_result.final_output, 'topic'):
             research_plan = triage_result.final_output
             plan_display = {
@@ -195,36 +195,36 @@ async def run_research(topic):
                 "focus_areas": research_plan.focus_areas
             }
         else:
-            # Fallback if we don't get the expected output type
+            # Beklenen çıktı türünü alamazsak yedek
             research_plan = {
                 "topic": topic,
-                "search_queries": ["Researching " + topic],
-                "focus_areas": ["General information about " + topic]
+                "search_queries": [topic + " hakkında araştırma"],
+                "focus_areas": [topic + " hakkında genel bilgi"]
             }
             plan_display = research_plan
         
         with message_container:
-            st.write("📋 **Research Plan**:")
+            st.write("📋 **Araştırma Planı**:")
             st.json(plan_display)
         
-        # Display facts as they're collected
+        # Gerçekler toplandıkça göster
         fact_placeholder = message_container.empty()
         
-        # Check for new facts periodically
+        # Yeni gerçekler için periyodik olarak kontrol et
         previous_fact_count = 0
-        for i in range(15):  # Check more times to allow for more comprehensive research
+        for i in range(15):  # Daha kapsamlı araştırma için daha fazla kez kontrol et
             current_facts = len(st.session_state.collected_facts)
             if current_facts > previous_fact_count:
                 with fact_placeholder.container():
-                    st.write("📚 **Collected Facts**:")
+                    st.write("📚 **Toplanan Gerçekler**:")
                     for fact in st.session_state.collected_facts:
-                        st.info(f"**Fact**: {fact['fact']}\n\n**Source**: {fact['source']}")
+                        st.info(f"**Gerçek**: {fact['fact']}\n\n**Kaynak**: {fact['source']}")
                 previous_fact_count = current_facts
             await asyncio.sleep(1)
         
-        # Editor Agent phase
+        # Editör Ajanı aşaması
         with message_container:
-            st.write("📝 **Editor Agent**: Creating comprehensive research report...")
+            st.write("📝 **Editör Ajanı**: Kapsamlı araştırma raporu oluşturuluyor...")
         
         try:
             report_result = await Runner.run(
@@ -235,21 +235,21 @@ async def run_research(topic):
             st.session_state.report_result = report_result.final_output
             
             with message_container:
-                st.write("✅ **Research Complete! Report Generated.**")
+                st.write("✅ **Araştırma Tamamlandı! Rapor Oluşturuldu.**")
                 
-                # Preview a snippet of the report
+                # Raporun bir parçasını önizle
                 if hasattr(report_result.final_output, 'report'):
                     report_preview = report_result.final_output.report[:300] + "..."
                 else:
                     report_preview = str(report_result.final_output)[:300] + "..."
                     
-                st.write("📄 **Report Preview**:")
+                st.write("📄 **Rapor Önizlemesi**:")
                 st.markdown(report_preview)
-                st.write("*See the Report tab for the full document.*")
+                st.write("*Tam belge için Rapor sekmesine bakın.*")
                 
         except Exception as e:
-            st.error(f"Error generating report: {str(e)}")
-            # Fallback to display raw agent response
+            st.error(f"Rapor oluşturulurken hata: {str(e)}")
+            # Ham ajan yanıtını göstermek için yedek
             if hasattr(triage_result, 'new_items'):
                 messages = [item for item in triage_result.new_items if hasattr(item, 'content')]
                 if messages:
@@ -257,43 +257,43 @@ async def run_research(topic):
                     st.session_state.report_result = raw_content
                     
                     with message_container:
-                        st.write("⚠️ **Research completed but there was an issue generating the structured report.**")
-                        st.write("Raw research results are available in the Report tab.")
+                        st.write("⚠️ **Araştırma tamamlandı ancak yapılandırılmış rapor oluşturulurken bir sorun oluştu.**")
+                        st.write("Ham araştırma sonuçları Rapor sekmesinde mevcut.")
     
     st.session_state.research_done = True
 
-# Run the research when the button is clicked
+# Düğmeye tıklandığında araştırmayı çalıştır
 if start_button:
-    with st.spinner(f"Researching: {user_topic}"):
+    with st.spinner(f"Araştırılıyor: {user_topic}"):
         try:
             asyncio.run(run_research(user_topic))
         except Exception as e:
-            st.error(f"An error occurred during research: {str(e)}")
-            # Set a basic report result so the user gets something
-            st.session_state.report_result = f"# Research on {user_topic}\n\nUnfortunately, an error occurred during the research process. Please try again later or with a different topic.\n\nError details: {str(e)}"
+            st.error(f"Araştırma sırasında bir hata oluştu: {str(e)}")
+            # Kullanıcı bir şeyler alsın diye temel bir rapor sonucu ayarla
+            st.session_state.report_result = f"# {user_topic} Üzerine Araştırma\n\nMaalesef araştırma süreci sırasında bir hata oluştu. Lütfen daha sonra veya farklı bir konu ile tekrar deneyin.\n\nHata detayları: {str(e)}"
             st.session_state.research_done = True
 
-# Display results in the Report tab
+# Rapor sekmesinde sonuçları göster
 with tab2:
     if st.session_state.research_done and st.session_state.report_result:
         report = st.session_state.report_result
         
-        # Handle different possible types of report results
+        # Farklı olası rapor sonuç türlerini işle
         if hasattr(report, 'title'):
-            # We have a properly structured ResearchReport object
+            # Düzgün yapılandırılmış bir ResearchReport nesnesi var
             title = report.title
             
-            # Display outline if available
+            # Varsa taslağı göster
             if hasattr(report, 'outline') and report.outline:
-                with st.expander("Report Outline", expanded=True):
+                with st.expander("Rapor Taslağı", expanded=True):
                     for i, section in enumerate(report.outline):
                         st.markdown(f"{i+1}. {section}")
             
-            # Display word count if available
+            # Varsa kelime sayısını göster
             if hasattr(report, 'word_count'):
-                st.info(f"Word Count: {report.word_count}")
+                st.info(f"Kelime Sayısı: {report.word_count}")
             
-            # Display the full report in markdown
+            # Tam raporu markdown olarak göster
             if hasattr(report, 'report'):
                 report_content = report.report
                 st.markdown(report_content)
@@ -301,30 +301,30 @@ with tab2:
                 report_content = str(report)
                 st.markdown(report_content)
             
-            # Display sources if available
+            # Varsa kaynakları göster
             if hasattr(report, 'sources') and report.sources:
-                with st.expander("Sources"):
+                with st.expander("Kaynaklar"):
                     for i, source in enumerate(report.sources):
                         st.markdown(f"{i+1}. {source}")
             
-            # Add download button for the report
+            # Rapor için indirme düğmesi ekle
             st.download_button(
-                label="Download Report",
+                label="Raporu İndir",
                 data=report_content,
                 file_name=f"{title.replace(' ', '_')}.md",
                 mime="text/markdown"
             )
         else:
-            # Handle string or other type of response
+            # String veya başka bir yanıt türünü işle
             report_content = str(report)
             title = user_topic.title()
             
             st.title(f"{title}")
             st.markdown(report_content)
             
-            # Add download button for the report
+            # Rapor için indirme düğmesi ekle
             st.download_button(
-                label="Download Report",
+                label="Raporu İndir",
                 data=report_content,
                 file_name=f"{title.replace(' ', '_')}.md",
                 mime="text/markdown"

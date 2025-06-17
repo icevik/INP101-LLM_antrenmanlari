@@ -8,23 +8,23 @@ from phi.agent.duckdb import DuckDbAgent
 from agno.tools.pandas import PandasTools
 import re
 
-# Function to preprocess and save the uploaded file
+# Yüklenen dosyayı ön işleme ve kaydetme fonksiyonu
 def preprocess_and_save(file):
     try:
-        # Read the uploaded file into a DataFrame
+        # Yüklenen dosyayı DataFrame'e oku
         if file.name.endswith('.csv'):
             df = pd.read_csv(file, encoding='utf-8', na_values=['NA', 'N/A', 'missing'])
         elif file.name.endswith('.xlsx'):
             df = pd.read_excel(file, na_values=['NA', 'N/A', 'missing'])
         else:
-            st.error("Unsupported file format. Please upload a CSV or Excel file.")
+            st.error("Desteklenmeyen dosya formatı. Lütfen CSV veya Excel dosyası yükleyin.")
             return None, None, None
         
-        # Ensure string columns are properly quoted
+        # String sütunların düzgün tırnak içinde olduğundan emin ol
         for col in df.select_dtypes(include=['object']):
             df[col] = df[col].astype(str).replace({r'"': '""'}, regex=True)
         
-        # Parse dates and numeric columns
+        # Tarih ve sayısal sütunları ayrıştır
         for col in df.columns:
             if 'date' in col.lower():
                 df[col] = pd.to_datetime(df[col], errors='coerce')
@@ -32,93 +32,93 @@ def preprocess_and_save(file):
                 try:
                     df[col] = pd.to_numeric(df[col])
                 except (ValueError, TypeError):
-                    # Keep as is if conversion fails
+                    # Dönüşüm başarısız olursa olduğu gibi bırak
                     pass
         
-        # Create a temporary file to save the preprocessed data
+        # Ön işlenmiş veriyi kaydetmek için geçici dosya oluştur
         with tempfile.NamedTemporaryFile(delete=False, suffix=".csv") as temp_file:
             temp_path = temp_file.name
-            # Save the DataFrame to the temporary CSV file with quotes around string fields
+            # DataFrame'i geçici CSV dosyasına string alanları tırnak içinde olacak şekilde kaydet
             df.to_csv(temp_path, index=False, quoting=csv.QUOTE_ALL)
         
-        return temp_path, df.columns.tolist(), df  # Return the DataFrame as well
+        return temp_path, df.columns.tolist(), df  # DataFrame'i de döndür
     except Exception as e:
-        st.error(f"Error processing file: {e}")
+        st.error(f"Dosya işlenirken hata oluştu: {e}")
         return None, None, None
 
-# Streamlit app
-st.title("📊 Data Analyst Agent")
+# Streamlit uygulaması
+st.title("📊 Veri Analiz Ajanı")
 
-# Sidebar for API keys
+# API anahtarları için kenar çubuğu
 with st.sidebar:
-    st.header("API Keys")
-    openai_key = st.text_input("Enter your OpenAI API key:", type="password")
+    st.header("API Anahtarları")
+    openai_key = st.text_input("OpenAI API anahtarınızı girin:", type="password")
     if openai_key:
         st.session_state.openai_key = openai_key
-        st.success("API key saved!")
+        st.success("API anahtarı kaydedildi!")
     else:
-        st.warning("Please enter your OpenAI API key to proceed.")
+        st.warning("Lütfen devam etmek için OpenAI API anahtarınızı girin.")
 
-# File upload widget
-uploaded_file = st.file_uploader("Upload a CSV or Excel file", type=["csv", "xlsx"])
+# Dosya yükleme widget'ı
+uploaded_file = st.file_uploader("CSV veya Excel dosyası yükleyin", type=["csv", "xlsx"])
 
 if uploaded_file is not None and "openai_key" in st.session_state:
-    # Preprocess and save the uploaded file
+    # Yüklenen dosyayı ön işle ve kaydet
     temp_path, columns, df = preprocess_and_save(uploaded_file)
     
     if temp_path and columns and df is not None:
-        # Display the uploaded data as a table
-        st.write("Uploaded Data:")
-        st.dataframe(df)  # Use st.dataframe for an interactive table
+        # Yüklenen veriyi tablo olarak göster
+        st.write("Yüklenen Veri:")
+        st.dataframe(df)  # Etkileşimli tablo için st.dataframe kullan
         
-        # Display the columns of the uploaded data
-        st.write("Uploaded columns:", columns)
+        # Yüklenen verinin sütunlarını göster
+        st.write("Yüklenen sütunlar:", columns)
         
-        # Configure the semantic model with the temporary file path
+        # Geçici dosya yolu ile anlamsal modeli yapılandır
         semantic_model = {
             "tables": [
                 {
                     "name": "uploaded_data",
-                    "description": "Contains the uploaded dataset.",
+                    "description": "Yüklenen veri setini içerir.",
                     "path": temp_path,
                 }
             ]
         }
         
-        # Initialize the DuckDbAgent for SQL query generation
+        # SQL sorgu oluşturma için DuckDbAgent'ı başlat
         duckdb_agent = DuckDbAgent(
             model=OpenAIChat(model="gpt-4", api_key=st.session_state.openai_key),
             semantic_model=json.dumps(semantic_model),
             tools=[PandasTools()],
             markdown=True,
-            add_history_to_messages=False,  # Disable chat history
-            followups=False,  # Disable follow-up queries
-            read_tool_call_history=False,  # Disable reading tool call history
-            system_prompt="You are an expert data analyst. Generate SQL queries to solve the user's query. Return only the SQL query, enclosed in ```sql ``` and give the final answer.",
+            add_history_to_messages=False,  # Sohbet geçmişini devre dışı bırak
+            followups=False,  # Takip sorgularını devre dışı bırak
+            read_tool_call_history=False,  # Araç çağrı geçmişini okumayı devre dışı bırak
+            system_prompt="Sen bir uzman veri analistisin. Kullanıcının sorgusunu çözmek için SQL sorguları oluştur. Sadece SQL sorgusunu ```sql ``` içinde döndür ve son cevabı ver.",
         )
         
-        # Initialize code storage in session state
+        # Oturum durumunda kod depolamayı başlat
         if "generated_code" not in st.session_state:
             st.session_state.generated_code = None
         
-        # Main query input widget
-        user_query = st.text_area("Ask a query about the data:")
+        # Ana sorgu giriş widget'ı
+        user_query = st.text_area("Veri hakkında bir sorgu sorun:")
         
-        # Add info message about terminal output
-        st.info("💡 Check your terminal for a clearer output of the agent's response")
+        # Terminal çıktısı hakkında bilgi mesajı ekle
+        st.info("💡 Ajanın yanıtının daha net çıktısı için terminalinizi kontrol edin")
         
-        if st.button("Submit Query"):
+        if st.button("Sorguyu Gönder"):
             if user_query.strip() == "":
-                st.warning("Please enter a query.")
+                st.warning("Lütfen bir sorgu girin.")
             else:
                 try:
-                    # Show loading spinner while processing
-                    with st.spinner('Processing your query...'):
-                        # Get the response from DuckDbAgent
+                    # İşlenirken yükleme döndürücüsünü göster
+                    with st.spinner('Sorgunuz işleniyor...'):
+                        # DuckDbAgent'tan yanıtı al
                
                         response1 = duckdb_agent.run(user_query)
 
-                        # Extract the content from the RunResponse object
+                        # RunResponse nesnesinden içeriği çıkar
                         if hasattr(response1, 'content'):
                             response_content = response1.content
                         else:
@@ -128,10 +128,10 @@ if uploaded_file is not None and "openai_key" in st.session_state:
                         stream=True,
                         )
 
-                    # Display the response in Streamlit
+                    # Yanıtı Streamlit'te göster
                     st.markdown(response_content)
                 
                     
                 except Exception as e:
-                    st.error(f"Error generating response from the DuckDbAgent: {e}")
-                    st.error("Please try rephrasing your query or check if the data format is correct.")
+                    st.error(f"DuckDbAgent'tan yanıt oluşturulurken hata oluştu: {e}")
+                    st.error("Lütfen sorgunuzu yeniden ifade edin veya veri formatının doğru olduğunu kontrol edin.")

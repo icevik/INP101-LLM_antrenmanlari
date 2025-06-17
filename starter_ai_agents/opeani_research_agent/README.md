@@ -1,50 +1,50 @@
-# OpenAI Researcher Agent
-A multi-agent research application built with OpenAI's Agents SDK and Streamlit. This application enables users to conduct comprehensive research on any topic by leveraging multiple specialized AI agents.
+# OpenAI Araştırma Ajanı
+OpenAI'nin Ajanlar SDK'sı ve Streamlit ile oluşturulmuş çoklu-ajan araştırma uygulaması. Bu uygulama, kullanıcıların birden fazla özelleştirilmiş yapay zeka ajanı kullanarak herhangi bir konuda kapsamlı araştırma yapmasını sağlar.
 
-### Features
+### Özellikler
 
-- Multi-Agent Architecture:
-    - Triage Agent: Plans the research approach and coordinates the workflow
-    - Research Agent: Searches the web and gathers relevant information
-    - Editor Agent: Compiles collected facts into a comprehensive report
+- Çoklu-Ajan Mimarisi:
+    - Triage Ajanı: Araştırma yaklaşımını planlar ve iş akışını koordine eder
+    - Araştırma Ajanı: Web'de arama yapar ve ilgili bilgileri toplar
+    - Editör Ajanı: Toplanan bilgileri kaynak gösterimiyle birlikte kapsamlı bir rapora dönüştürür
 
-- Automatic Fact Collection: Captures important facts from research with source attribution
-- Structured Report Generation: Creates well-organized reports with titles, outlines, and source citations
-- Interactive UI: Built with Streamlit for easy research topic input and results viewing
-- Tracing and Monitoring: Integrated tracing for the entire research workflow
+- Otomatik Bilgi Toplama: Araştırmadan önemli bilgileri kaynak gösterimiyle birlikte yakalar
+- Yapılandırılmış Rapor Oluşturma: Başlıklar, özetler ve kaynak alıntıları içeren iyi organize edilmiş raporlar oluşturur
+- Etkileşimli Arayüz: Araştırma konusu girişi ve sonuçları görüntüleme için Streamlit ile oluşturulmuş
+- İzleme ve Denetleme: Tüm araştırma iş akışı için entegre izleme
 
-### How to get Started?
+### Nasıl Başlanır?
 
-1. Clone the GitHub repository
+1. GitHub deposunu klonlayın
 ```bash
 git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
 cd awesome-llm-apps/ai_agent_tutorials/openai_researcher_agent
 ```
 
-2. Install the required dependencies:
+2. Gerekli bağımlılıkları yükleyin:
 
 ```bash
 cd awesome-llm-apps/ai_agent_tutorials/openai_researcher_agent
 pip install -r requirements.txt
 ```
 
-3. Get your OpenAI API Key
+3. OpenAI API Anahtarınızı alın
 
-- - Sign up for an [OpenAI account](https://platform.openai.com/) and obtain your API key.
-- Set your OPENAI_API_KEY environment variable.
+- [OpenAI hesabı](https://platform.openai.com/) oluşturun ve API anahtarınızı alın.
+- OPENAI_API_KEY ortam değişkeninizi ayarlayın.
 ```bash
 export OPENAI_API_KEY='your-api-key-here'
 ```
 
-4. Run the team of AI Agents
+4. Yapay Zeka Ajanlarını Çalıştırın
 ```bash
 streamlit run openai_researcher_agent.py
 ```
 
-Then open your browser and navigate to the URL shown in the terminal (typically http://localhost:8501).
+Ardından tarayıcınızı açın ve terminalde gösterilen URL'ye gidin (genellikle http://localhost:8501).
 
-### Research Process:
-- Enter a research topic in the sidebar or select one of the provided examples
-- Click "Start Research" to begin the process
-- View the research process in real-time on the "Research Process" tab
-- Once complete, switch to the "Report" tab to view and download the generated report
+### Araştırma Süreci:
+- Yan menüde bir araştırma konusu girin veya verilen örneklerden birini seçin
+- Süreci başlatmak için "Araştırmayı Başlat"a tıklayın
+- "Araştırma Süreci" sekmesinde süreci gerçek zamanlı olarak izleyin
+- Tamamlandığında, oluşturulan raporu görüntülemek ve indirmek için "Rapor" sekmesine geçin

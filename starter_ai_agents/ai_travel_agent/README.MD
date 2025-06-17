@@ -1,39 +1,39 @@
-## 🛫 AI Travel Agent
-This Streamlit app is an AI-powered travel Agent that generates personalized travel itineraries using OpenAI GPT-4o. It automates the process of researching, planning, and organizing your dream vacation, allowing you to explore exciting destinations with ease.
+## 🛫 Yapay Zeka Seyahat Ajanı
+Bu Streamlit uygulaması, OpenAI GPT-4o kullanarak kişiselleştirilmiş seyahat programları oluşturan yapay zeka destekli bir Seyahat Ajanıdır. Hayalinizdeki tatili araştırma, planlama ve organize etme sürecini otomatikleştirir, böylece heyecan verici destinasyonları kolayca keşfedebilirsiniz.
 
-### Features
-- Research and discover exciting travel destinations, activities, and accommodations
-- Customize your itinerary based on the number of days you want to travel
-- Utilize the power of GPT-4o to generate intelligent and personalized travel plans
+### Özellikler
+- Heyecan verici seyahat destinasyonlarını, aktiviteleri ve konaklama yerlerini araştırın ve keşfedin
+- Seyahat etmek istediğiniz gün sayısına göre programınızı özelleştirin
+- Akıllı ve kişiselleştirilmiş seyahat planları oluşturmak için GPT-4o'nun gücünden yararlanın
 
-### How to get Started?
+### Nasıl Başlanır?
 
-1. Clone the GitHub repository
+1. GitHub deposunu klonlayın
 
 ```bash
 git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
 cd awesome-llm-apps/ai_agent_tutorials/ai_travel_agent
 ```
-2. Install the required dependencies:
+2. Gerekli bağımlılıkları yükleyin:
 
 ```bash
 pip install -r requirements.txt
 ```
-3. Get your OpenAI API Key
+3. OpenAI API Anahtarınızı alın
 
-- Sign up for an [OpenAI account](https://platform.openai.com/) (or the LLM provider of your choice) and obtain your API key.
+- [OpenAI hesabı](https://platform.openai.com/) oluşturun (veya tercih ettiğiniz LLM sağlayıcısı) ve API anahtarınızı alın.
 
-4. Get your SerpAPI Key
+4. SerpAPI Anahtarınızı alın
 
-- Sign up for an [SerpAPI account](https://serpapi.com/) and obtain your API key.
+- [SerpAPI hesabı](https://serpapi.com/) oluşturun ve API anahtarınızı alın.
 
-5. Run the Streamlit App
+5. Streamlit Uygulamasını Çalıştırın
 ```bash
 streamlit run travel_agent.py
 ```
 
-### How it Works?
+### Nasıl Çalışır?
 
-The AI Travel Agent has two main components:
-- Researcher: Responsible for generating search terms based on the user's destination and travel duration, and searching the web for relevant activities and accommodations using SerpAPI.
-- Planner: Takes the research results and user preferences to generate a personalized draft itinerary that includes suggested activiti
+Yapay Zeka Seyahat Ajanı iki ana bileşenden oluşur:
+- Araştırmacı: Kullanıcının destinasyonu ve seyahat süresine göre arama terimleri oluşturmaktan ve SerpAPI kullanarak ilgili aktiviteleri ve konaklama yerlerini web'de aramaktan sorumludur.
+- Planlayıcı: Araştırma sonuçlarını ve kullanıcı tercihlerini alarak önerilen aktiviteleri içeren kişiselleştirilmiş bir taslak program oluşturur.

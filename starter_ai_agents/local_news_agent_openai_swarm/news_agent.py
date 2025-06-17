@@ -8,117 +8,117 @@ load_dotenv()
 MODEL = "llama3.2:latest"
 client = Swarm()
 
-st.set_page_config(page_title="AI News Processor", page_icon="📰")
-st.title("📰 News Inshorts Agent")
+st.set_page_config(page_title="Yapay Zeka Haber İşleyici", page_icon="📰")
+st.title("📰 Haber Özeti Ajanı")
 
 def search_news(topic):
-    """Search for news articles using DuckDuckGo"""
+    """DuckDuckGo kullanarak haber makalelerini ara"""
     with DDGS() as ddg:
-        results = ddg.text(f"{topic} news {datetime.now().strftime('%Y-%m')}", max_results=3)
+        results = ddg.text(f"{topic} haber {datetime.now().strftime('%Y-%m')}", max_results=3)
         if results:
             news_results = "\n\n".join([
-                f"Title: {result['title']}\nURL: {result['href']}\nSummary: {result['body']}" 
+                f"Başlık: {result['title']}\nURL: {result['href']}\nÖzet: {result['body']}" 
                 for result in results
             ])
             return news_results
-        return f"No news found for {topic}."
+        return f"{topic} için haber bulunamadı."
 
-# Create specialized agents
+# Özelleştirilmiş ajanları oluştur
 search_agent = Agent(
-    name="News Searcher",
+    name="Haber Arama Uzmanı",
     instructions="""
-    You are a news search specialist. Your task is to:
-    1. Search for the most relevant and recent news on the given topic
-    2. Ensure the results are from reputable sources
-    3. Return the raw search results in a structured format
+    Sen bir haber arama uzmanısın. Görevin:
+    1. Verilen konu hakkında en ilgili ve güncel haberleri ara
+    2. Sonuçların güvenilir kaynaklardan olduğundan emin ol
+    3. Ham arama sonuçlarını yapılandırılmış bir formatta döndür
     """,
     functions=[search_news],
     model=MODEL
 )
 
 synthesis_agent = Agent(
-    name="News Synthesizer",
+    name="Haber Sentezleyici",
     instructions="""
-    You are a news synthesis expert. Your task is to:
-    1. Analyze the raw news articles provided
-    2. Identify the key themes and important information
-    3. Combine information from multiple sources
-    4. Create a comprehensive but concise synthesis
-    5. Focus on facts and maintain journalistic objectivity
-    6. Write in a clear, professional style
-    Provide a 2-3 paragraph synthesis of the main points.
+    Sen bir haber sentezleme uzmanısın. Görevin:
+    1. Sağlanan ham haber makalelerini analiz et
+    2. Ana temaları ve önemli bilgileri belirle
+    3. Birden fazla kaynaktan bilgileri birleştir
+    4. Kapsamlı ama özlü bir sentez oluştur
+    5. Gerçeklere odaklan ve gazetecilik nesnelliğini koru
+    6. Açık, profesyonel bir tarzda yaz
+    Ana noktaların 2-3 paragraf sentezini sağla.
     """,
     model=MODEL
 )
 
 summary_agent = Agent(
-    name="News Summarizer",
+    name="Haber Özetleyici",
     instructions="""
-    You are an expert news summarizer combining AP and Reuters style clarity with digital-age brevity.
+    Sen AP ve Reuters tarzı netliği dijital çağ kısalığıyla birleştiren uzman bir haber özetleyicisisin.
 
-    Your task:
-    1. Core Information:
-       - Lead with the most newsworthy development
-       - Include key stakeholders and their actions
-       - Add critical numbers/data if relevant
-       - Explain why this matters now
-       - Mention immediate implications
+    Görevin:
+    1. Temel Bilgiler:
+       - En haber değeri taşıyan gelişmeyle başla
+       - Ana paydaşları ve eylemlerini dahil et
+       - İlgiliyse kritik sayıları/verileri ekle
+       - Neden şimdi önemli olduğunu açıkla
+       - Acil etkileri belirt
 
-    2. Style Guidelines:
-       - Use strong, active verbs
-       - Be specific, not general
-       - Maintain journalistic objectivity
-       - Make every word count
-       - Explain technical terms if necessary
+    2. Stil Kuralları:
+       - Güçlü, aktif fiiller kullan
+       - Genel değil, spesifik ol
+       - Gazetecilik nesnelliğini koru
+       - Her kelimeyi say
+       - Gerekirse teknik terimleri açıkla
 
-    Format: Create a single paragraph of 250-400 words that informs and engages.
-    Pattern: [Major News] + [Key Details/Data] + [Why It Matters/What's Next]
+    Format: Bilgilendiren ve ilgi çeken 250-400 kelimelik tek bir paragraf oluştur.
+    Kalıp: [Ana Haber] + [Ana Detaylar/Veriler] + [Neden Önemli/Sonraki Adımlar]
 
-    Focus on answering: What happened? Why is it significant? What's the impact?
+    Odaklan: Ne oldu? Neden önemli? Etkisi ne?
 
-    IMPORTANT: Provide ONLY the summary paragraph. Do not include any introductory phrases, 
-    labels, or meta-text like "Here's a summary" or "In AP/Reuters style."
-    Start directly with the news content.
+    ÖNEMLİ: SADECE özet paragrafını sağla. "İşte bir özet" veya "AP/Reuters tarzında" gibi 
+    giriş ifadeleri, etiketler veya meta-metin ekleme.
+    Doğrudan haber içeriğiyle başla.
     """,
     model=MODEL
 )
 
 def process_news(topic):
-    """Run the news processing workflow"""
-    with st.status("Processing news...", expanded=True) as status:
-        # Search
-        status.write("🔍 Searching for news...")
+    """Haber işleme iş akışını çalıştır"""
+    with st.status("Haberler işleniyor...", expanded=True) as status:
+        # Arama
+        status.write("🔍 Haberler aranıyor...")
         search_response = client.run(
             agent=search_agent,
-            messages=[{"role": "user", "content": f"Find recent news about {topic}"}]
+            messages=[{"role": "user", "content": f"{topic} hakkında güncel haberleri bul"}]
         )
         raw_news = search_response.messages[-1]["content"]
         
-        # Synthesize
-        status.write("🔄 Synthesizing information...")
+        # Sentezleme
+        status.write("🔄 Bilgiler sentezleniyor...")
         synthesis_response = client.run(
             agent=synthesis_agent,
-            messages=[{"role": "user", "content": f"Synthesize these news articles:\n{raw_news}"}]
+            messages=[{"role": "user", "content": f"Bu haber makalelerini sentezle:\n{raw_news}"}]
         )
         synthesized_news = synthesis_response.messages[-1]["content"]
         
-        # Summarize
-        status.write("📝 Creating summary...")
+        # Özetleme
+        status.write("📝 Özet oluşturuluyor...")
         summary_response = client.run(
             agent=summary_agent,
-            messages=[{"role": "user", "content": f"Summarize this synthesis:\n{synthesized_news}"}]
+            messages=[{"role": "user", "content": f"Bu sentezi özetle:\n{synthesized_news}"}]
         )
         return raw_news, synthesized_news, summary_response.messages[-1]["content"]
 
-# User Interface
-topic = st.text_input("Enter news topic:", value="artificial intelligence")
-if st.button("Process News", type="primary"):
+# Kullanıcı Arayüzü
+topic = st.text_input("Haber konusunu girin:", value="yapay zeka")
+if st.button("Haberleri İşle", type="primary"):
     if topic:
         try:
             raw_news, synthesized_news, final_summary = process_news(topic)
-            st.header(f"📝 News Summary: {topic}")
+            st.header(f"📝 Haber Özeti: {topic}")
             st.markdown(final_summary)
         except Exception as e:
-            st.error(f"An error occurred: {str(e)}")
+            st.error(f"Bir hata oluştu: {str(e)}")
     else:
-        st.error("Please enter a topic!")
+        st.error("Lütfen bir konu girin!")

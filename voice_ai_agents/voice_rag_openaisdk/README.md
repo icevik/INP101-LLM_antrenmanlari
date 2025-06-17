@@ -1,68 +1,68 @@
-## 🎙️ Voice RAG with OpenAI SDK
+## 🎙️ OpenAI SDK ile Sesli RAG
 
-This script demonstrates how to build a voice-enabled Retrieval-Augmented Generation (RAG) system using OpenAI's SDK and Streamlit. The application allows users to upload PDF documents, ask questions, and receive both text and voice responses using OpenAI's text-to-speech capabilities.
+Bu script, OpenAI'nin SDK'sı ve Streamlit kullanarak sesli bir Retrieval-Augmented Generation (RAG) sistemi oluşturmayı gösterir. Uygulama, kullanıcıların PDF belgeleri yüklemesine, soru sormasına ve OpenAI'nin metin-konuşma özelliklerini kullanarak hem metin hem de sesli yanıtlar almasına olanak tanır.
 
-### Features
+### Özellikler
 
-- Creates a voice-enabled RAG system using OpenAI's SDK
-- Supports PDF document processing and chunking
-- Uses Qdrant as the vector database for efficient similarity search
-- Implements real-time text-to-speech with multiple voice options
-- Provides a user-friendly Streamlit interface
-- Allows downloading of generated audio responses
-- Supports multiple document uploads and tracking
+- OpenAI SDK kullanarak sesli bir RAG sistemi oluşturur
+- PDF belge işleme ve parçalama desteği
+- Verimli benzerlik araması için Qdrant'ı vektör veritabanı olarak kullanır
+- Birden fazla ses seçeneği ile gerçek zamanlı metin-konuşma uygular
+- Kullanıcı dostu Streamlit arayüzü sağlar
+- Oluşturulan sesli yanıtların indirilmesine izin verir
+- Birden fazla belge yükleme ve takip desteği
 
-### How to get Started?
+### Nasıl Başlanır?
 
-1. Clone the GitHub repository
+1. GitHub deposunu klonlayın
 ```bash
 git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
 cd awesome-llm-apps/rag_tutorials/voice_rag_openaisdk
 ```
 
-2. Install the required dependencies:
+2. Gerekli bağımlılıkları yükleyin:
 ```bash
 pip install -r requirements.txt
 ```
 
-3. Set up your API keys:
-- Get your [OpenAI API key](https://platform.openai.com/)
-- Set up a [Qdrant Cloud](https://cloud.qdrant.io/) account and get your API key and URL
-- Create a `.env` file with your credentials:
+3. API anahtarlarınızı ayarlayın:
+- [OpenAI API anahtarınızı](https://platform.openai.com/) alın
+- [Qdrant Cloud](https://cloud.qdrant.io/) hesabı oluşturun ve API anahtarınızı ve URL'nizi alın
+- Kimlik bilgilerinizle bir `.env` dosyası oluşturun:
 ```bash
 OPENAI_API_KEY='your-openai-api-key'
 QDRANT_URL='your-qdrant-url'
 QDRANT_API_KEY='your-qdrant-api-key'
 ```
 
-4. Run the Voice RAG application:
+4. Sesli RAG uygulamasını çalıştırın:
 ```bash
 streamlit run rag_voice.py
 ```
 
-5. Open your web browser and navigate to the URL provided in the console output to interact with the Voice RAG system.
+5. Web tarayıcınızı açın ve konsol çıktısında verilen URL'ye giderek Sesli RAG sistemiyle etkileşime geçin.
 
-### How it works?
+### Nasıl Çalışır?
 
-1. **Document Processing:** 
-   - Upload PDF documents through the Streamlit interface
-   - Documents are split into chunks using LangChain's RecursiveCharacterTextSplitter
-   - Each chunk is embedded using FastEmbed and stored in Qdrant
+1. **Belge İşleme:** 
+   - Streamlit arayüzü üzerinden PDF belgeleri yükleyin
+   - Belgeler, LangChain'in RecursiveCharacterTextSplitter'ı kullanılarak parçalara ayrılır
+   - Her parça, FastEmbed kullanılarak gömülür ve Qdrant'a depolanır
 
-2. **Query Processing:**
-   - User questions are converted to embeddings
-   - Similar documents are retrieved from Qdrant
-   - A processing agent generates a clear, spoken-word friendly response
-   - A TTS agent optimizes the response for speech synthesis
+2. **Sorgu İşleme:**
+   - Kullanıcı soruları gömülere dönüştürülür
+   - Benzer belgeler Qdrant'tan alınır
+   - Bir işleme ajanı, konuşma dostu, net bir yanıt oluşturur
+   - Bir TTS ajanı, yanıtı konuşma sentezi için optimize eder
 
-3. **Voice Generation:**
-   - Text responses are converted to speech using OpenAI's TTS
-   - Users can choose from multiple voice options
-   - Audio can be played directly or downloaded as MP3
+3. **Ses Oluşturma:**
+   - Metin yanıtları, OpenAI'nin TTS'i kullanılarak konuşmaya dönüştürülür
+   - Kullanıcılar birden fazla ses seçeneği arasından seçim yapabilir
+   - Ses doğrudan oynatılabilir veya MP3 olarak indirilebilir
 
-4. **Features:**
-   - Real-time audio streaming
-   - Multiple voice personality options
-   - Document source tracking
-   - Download capability for audio responses
-   - Progress tracking for document processing
+4. **Özellikler:**
+   - Gerçek zamanlı ses akışı
+   - Birden fazla ses kişiliği seçeneği
+   - Belge kaynak takibi
+   - Sesli yanıtlar için indirme özelliği
+   - Belge işleme için ilerleme takibi

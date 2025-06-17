@@ -9,32 +9,32 @@ from agno.utils.log import logger
 import streamlit as st
 
 # Sidebar: User enters the API keys
-st.sidebar.title("API Key Configuration")
+st.sidebar.title("API Anahtarı Yapılandırması")
 
-openai_api_key = st.sidebar.text_input("Enter your OpenAI API Key", type="password")
-models_lab_api_key = st.sidebar.text_input("Enter your ModelsLab API Key", type="password")
+openai_api_key = st.sidebar.text_input("OpenAI API Anahtarınızı Girin", type="password")
+models_lab_api_key = st.sidebar.text_input("ModelsLab API Anahtarınızı Girin", type="password")
 
 # Streamlit App UI
-st.title("🎶 ModelsLab Music Generator")
-prompt = st.text_area("Enter a music generation prompt:", "Generate a 30 second classical music piece", height=100)
+st.title("🎶 ModelsLab Müzik Üreteci")
+prompt = st.text_area("Müzik üretme isteğini girin:", "30 saniyelik klasik bir müzik parçası üret", height=100)
 
 # Initialize agent only if both API keys are provided
 if openai_api_key and models_lab_api_key:
     agent = Agent(
-        name="ModelsLab Music Agent",
+        name="ModelsLab Müzik Ajanı",
         agent_id="ml_music_agent",
         model=OpenAIChat(id="gpt-4o", api_key=openai_api_key),  # Pass OpenAI API key here
         show_tool_calls=True,
         tools=[ModelsLabTools(api_key=models_lab_api_key, wait_for_completion=True, file_type=FileType.MP3)],  # Pass ModelsLab API key here
-        description="You are an AI agent that can generate music using the ModelsLabs API.",
+        description="ModelsLabs API kullanarak müzik üretebilen bir yapay zeka ajanısınız.",
         instructions=[
-            "When generating music, use the `generate_media` tool with detailed prompts that specify:",
-            "- The genre and style of music (e.g., classical, jazz, electronic)",
-            "- The instruments and sounds to include",
-            "- The tempo, mood and emotional qualities",
-            "- The structure (intro, verses, chorus, bridge, etc.)",
-            "Create rich, descriptive prompts that capture the desired musical elements.",
-            "Focus on generating high-quality, complete instrumental pieces.",
+            "Müzik üretirken, `generate_media` aracını kullanarak şunları belirten detaylı istekler yapın:",
+            "- Müziğin türü ve stili (örn. klasik, caz, elektronik)",
+            "- Dahil edilecek enstrümanlar ve sesler",
+            "- Tempo, ruh hali ve duygusal özellikler",
+            "- Yapı (giriş, nakarat, köprü vb.)",
+            "İstenen müzikal öğeleri yakalayan zengin, açıklayıcı istekler oluşturun.",
+            "Yüksek kaliteli, tam enstrümantal parçalar üretmeye odaklanın.",
         ],
         markdown=True,
         debug_mode=True,
@@ -43,11 +43,11 @@ if openai_api_key and models_lab_api_key:
     # Disable the button if either API key is missing
     disable_button = not openai_api_key or not models_lab_api_key
 
-    if st.button("Generate Music", disabled=disable_button):
+    if st.button("Müzik Üret", disabled=disable_button):
         if prompt.strip() == "":
-            st.warning("Please enter a prompt first.")
+            st.warning("Lütfen önce bir istek girin.")
         else:
-            with st.spinner("Generating music... 🎵"):
+            with st.spinner("Müzik üretiliyor... 🎵"):
                 try:
                     music: RunResponse = agent.run(prompt)
 
@@ -63,23 +63,23 @@ if openai_api_key and models_lab_api_key:
                             f.write(response.content)
 
                         # Streamlit audio player
-                        st.success("Music generated successfully! 🎶")
+                        st.success("Müzik başarıyla üretildi! 🎶")
                         audio_bytes = open(filename, "rb").read()
                         st.audio(audio_bytes, format="audio/mp3")
 
                         # Optional download button
                         st.download_button(
-                            label="Download Music",
+                            label="Müziği İndir",
                             data=audio_bytes,
                             file_name="generated_music.mp3",
                             mime="audio/mp3"
                         )
                     else:
-                        st.error("No audio generated. Please try again.")
+                        st.error("Müzik üretilemedi. Lütfen tekrar deneyin.")
 
                 except Exception as e:
-                    st.error(f"An error occurred: {e}")
-                    logger.error(f"Streamlit app error: {e}")
+                    st.error(f"Bir hata oluştu: {e}")
+                    logger.error(f"Streamlit uygulama hatası: {e}")
 else:
     # Show warning if keys are not entered
-    st.sidebar.warning("Please enter both the OpenAI and ModelsLab API keys to use the app.")
+    st.sidebar.warning("Uygulamayı kullanmak için lütfen hem OpenAI hem de ModelsLab API anahtarlarını girin.")

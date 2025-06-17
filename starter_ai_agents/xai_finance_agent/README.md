@@ -1,40 +1,40 @@
-## 📊 AI Finance Agent with xAI Grok
-This application creates a financial analysis agent powered by xAI's Grok model, combining real-time stock data with web search capabilities. It provides structured financial insights through an interactive playground interface.
+## 📊 xAI Grok ile AI Finans Ajanı
+Bu uygulama, xAI'nin Grok modeli ile desteklenen, gerçek zamanlı hisse senedi verilerini web arama yetenekleriyle birleştiren bir finansal analiz ajanı oluşturur. Etkileşimli bir oyun alanı arayüzü aracılığıyla yapılandırılmış finansal içgörüler sunar.
 
-### Features
+### Özellikler
 
-- Powered by xAI's Grok-beta model
-- Real-time stock data analysis via YFinance
-- Web search capabilities through DuckDuckGo
-- Formatted output with tables for financial data
-- Interactive playground interface
+- xAI'nin Grok-beta modeli ile desteklenir
+- YFinance üzerinden gerçek zamanlı hisse senedi verisi analizi
+- DuckDuckGo aracılığıyla web arama yetenekleri
+- Finansal veriler için tablolarla biçimlendirilmiş çıktı
+- Etkileşimli oyun alanı arayüzü
 
-### How to get Started?
+### Nasıl Başlanır?
 
-1. Clone the GitHub repository
+1. GitHub deposunu klonlayın
 ```bash
 git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
 cd awesome-llm-apps/ai_agent_tutorials/xai_finance_agent
 ```
 
-2. Install the required dependencies:
+2. Gerekli bağımlılıkları yükleyin:
 
 ```bash
 cd awesome-llm-apps/ai_agent_tutorials/xai_finance_agent
 pip install -r requirements.txt
 ```
 
-3. Get your OpenAI API Key
+3. OpenAI API Anahtarınızı alın
 
-- Sign up for an [xAI API account](https://console.x.ai/)
-- Set your XAI_API_KEY environment variable.
+- [xAI API hesabı](https://console.x.ai/) için kaydolun
+- XAI_API_KEY ortam değişkeninizi ayarlayın.
 ```bash
 export XAI_API_KEY='your-api-key-here'
 ```
 
-4. Run the team of AI Agents
+4. AI Ajanlarını çalıştırın
 ```bash
 python xai_finance_agent.py
 ```
 
-5. Open your web browser and navigate to the URL provided in the console output to interact with the AI financial agent through the playground interface.
+5. Web tarayıcınızı açın ve konsol çıktısında belirtilen URL'ye giderek oyun alanı arayüzü üzerinden AI finans ajanıyla etkileşime geçin.

@@ -1,55 +1,55 @@
-# 📊 AI Data Analysis Agent
+# 📊 AI Veri Analiz Ajanı
 
-An AI data analysis Agent built using the Agno Agent framework and Openai's gpt-4o model. This agent helps users analyze their data - csv, excel files through natural language queries, powered by OpenAI's language models and DuckDB for efficient data processing - making data analysis accessible to users regardless of their SQL expertise.
+Agno Agent framework ve OpenAI'nin gpt-4o modeli kullanılarak oluşturulmuş bir AI veri analiz Ajanı. Bu ajan, kullanıcıların verilerini - csv, excel dosyalarını doğal dil sorguları aracılığıyla analiz etmelerine yardımcı olur. OpenAI'nin dil modelleri ve verimli veri işleme için DuckDB ile desteklenir - SQL uzmanlığı olmayan kullanıcılar için veri analizini erişilebilir kılar.
 
-## Features
+## Özellikler
 
-- 📤 **File Upload Support**: 
-  - Upload CSV and Excel files
-  - Automatic data type detection and schema inference
-  - Support for multiple file formats
+- 📤 **Dosya Yükleme Desteği**: 
+  - CSV ve Excel dosyalarını yükleme
+  - Otomatik veri tipi algılama ve şema çıkarımı
+  - Birden fazla dosya formatı desteği
 
-- 💬 **Natural Language Queries**: 
-  - Convert natural language questions into SQL queries
-  - Get instant answers about your data
-  - No SQL knowledge required
+- 💬 **Doğal Dil Sorguları**: 
+  - Doğal dil sorularını SQL sorgularına dönüştürme
+  - Verileriniz hakkında anında cevaplar alma
+  - SQL bilgisi gerekmez
 
-- 🔍 **Advanced Analysis**:
-  - Perform complex data aggregations
-  - Filter and sort data
-  - Generate statistical summaries
-  - Create data visualizations
+- 🔍 **Gelişmiş Analiz**:
+  - Karmaşık veri toplamaları gerçekleştirme
+  - Veri filtreleme ve sıralama
+  - İstatistiksel özetler oluşturma
+  - Veri görselleştirmeleri oluşturma
 
-- 🎯 **Interactive UI**:
-  - User-friendly Streamlit interface
-  - Real-time query processing
-  - Clear result presentation
+- 🎯 **Etkileşimli Arayüz**:
+  - Kullanıcı dostu Streamlit arayüzü
+  - Gerçek zamanlı sorgu işleme
+  - Net sonuç sunumu
 
-## How to Run
+## Nasıl Çalıştırılır
 
-1. **Setup Environment**
+1. **Ortam Kurulumu**
    ```bash
-   # Clone the repository
+   # Depoyu klonlayın
    git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
    cd ai_agent_tutorials/ai_data_analysis_agent
 
-   # Install dependencies
+   # Bağımlılıkları yükleyin
    pip install -r requirements.txt
    ```
 
-2. **Configure API Keys**
-   - Get OpenAI API key from [OpenAI Platform](https://platform.openai.com)
+2. **API Anahtarlarını Yapılandırın**
+   - OpenAI API anahtarını [OpenAI Platform](https://platform.openai.com) adresinden alın
 
-3. **Run the Application**
+3. **Uygulamayı Çalıştırın**
    ```bash
    streamlit run ai_data_analyst.py
    ```
 
-## Usage
+## Kullanım
 
-1. Launch the application using the command above
-2. Provide your OpenAI API key in the sidebar of Streamlit
-3. Upload your CSV or Excel file through the Streamlit interface
-4. Ask questions about your data in natural language
-5. View the results and generated visualizations
+1. Yukarıdaki komutu kullanarak uygulamayı başlatın
+2. Streamlit kenar çubuğunda OpenAI API anahtarınızı girin
+3. Streamlit arayüzü üzerinden CSV veya Excel dosyanızı yükleyin
+4. Verileriniz hakkında doğal dilde sorular sorun
+5. Sonuçları ve oluşturulan görselleştirmeleri görüntüleyin
 

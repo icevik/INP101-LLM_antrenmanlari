@@ -1,43 +1,44 @@
-## ModelsLab Music Generator
+## ModelsLab Müzik Üreteci
 
-This is a Streamlit-based application that allows users to generate music using the ModelsLab API and OpenAI's GPT-4 model. Users can input a prompt describing the type of music they want to generate, and the application will generate a music track in MP3 format based on the given prompt.
+Bu, ModelsLab API ve OpenAI'nin GPT-4 modelini kullanarak müzik üretmenize olanak tanıyan Streamlit tabanlı bir uygulamadır. Kullanıcılar, üretmek istedikleri müzik türünü açıklayan bir metin girebilir ve uygulama, verilen metne göre MP3 formatında bir müzik parçası üretecektir.
 
-## Features
+## Özellikler
 
-- **Generate Music**: Enter a detailed prompt for music generation (genre, instruments, mood, etc.), and the app will generate a music track.
-- **MP3 Output**: The generated music will be in MP3 format, available for listening or download.
-- **User-Friendly Interface**: Simple and clean Streamlit UI for ease of use.
-- **API Key Integration**: Requires both OpenAI and ModelsLab API keys to function. API keys are entered in the sidebar for authentication.
+- **Müzik Üretme**: Müzik üretimi için detaylı bir metin girin (tür, enstrümanlar, ruh hali vb.) ve uygulama bir müzik parçası üretecektir.
+- **MP3 Çıktısı**: Üretilen müzik MP3 formatında olup, dinlenebilir veya indirilebilir.
+- **Kullanıcı Dostu Arayüz**: Kullanım kolaylığı için basit ve temiz bir Streamlit arayüzü.
+- **API Anahtarı Entegrasyonu**: Çalışması için hem OpenAI hem de ModelsLab API anahtarları gereklidir. API anahtarları, kimlik doğrulama için kenar çubuğuna girilir.
 
-## Setup
+## Kurulum
 
-### Requirements 
+### Gereksinimler
 
-1. **API Keys**:
-   - **OpenAI API Key**: Sign up at [OpenAI](https://platform.openai.com/api-keys) to obtain your API key.
-   - **ModelsLab API Key**: Sign up at [ModelsLab](https://modelslab.com/dashboard/api-keys) to get your API key.
+1. **API Anahtarları**:
+   - **OpenAI API Anahtarı**: API anahtarınızı almak için [OpenAI](https://platform.openai.com/api-keys) adresinden kayıt olun.
+   - **ModelsLab API Anahtarı**: API anahtarınızı almak için [ModelsLab](https://modelslab.com/dashboard/api-keys) adresinden kayıt olun.
 
-2. **Python 3.8+**: Ensure you have Python 3.8 or higher installed.
+2. **Python 3.8+**: Python 3.8 veya daha yüksek bir sürümün yüklü olduğundan emin olun.
 
-### Installation
-1. Clone this repository:
+### Kurulum
+1. Bu depoyu klonlayın:
    ```bash
    git clone https://github.com/Shubhamsaboo/awesome-llm-apps
    cd ai_agent_tutorials/ai_models_lab_music_generator_agent
    ```
 
-2. Install the required Python packages:
+2. Gerekli Python paketlerini yükleyin:
    ```bash
    pip install -r requirements.txt
    ```
-### Running the App
 
-1. Start the Streamlit app:
+### Uygulamayı Çalıştırma
+
+1. Streamlit uygulamasını başlatın:
    ```bash
    streamlit run models_lab_music_generator_agent.py
    ```
 
-2. In the app interface:
-   - Enter a music generation prompt
-   - Click "Generate Music"
-   - Play the music & Download it.
+2. Uygulama arayüzünde:
+   - Bir müzik üretme metni girin
+   - "Müzik Üret" düğmesine tıklayın
+   - Müziği dinleyin ve indirin.

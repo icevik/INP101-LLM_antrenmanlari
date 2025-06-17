@@ -1,51 +1,51 @@
-## 📰 Multi-agent AI news assistant
-This Streamlit application implements a sophisticated news processing pipeline using multiple specialized AI agents to search, synthesize, and summarize news articles. It leverages the Llama 3.2 model via Ollama and DuckDuckGo search to provide comprehensive news analysis.
+## 📰 Çoklu-ajan AI haber asistanı
+Bu Streamlit uygulaması, haber makalelerini aramak, sentezlemek ve özetlemek için özelleştirilmiş çoklu AI ajanları kullanan gelişmiş bir haber işleme hattı uygular. Kapsamlı haber analizi sağlamak için Ollama üzerinden Llama 3.2 modelini ve DuckDuckGo aramasını kullanır.
 
 
-### Features
-- Multi-agent architecture with specialized roles:
-    - News Searcher: Finds recent news articles
-    - News Synthesizer: Analyzes and combines information
-    - News Summarizer: Creates concise, professional summaries
+### Özellikler
+- Özelleştirilmiş rollere sahip çoklu-ajan mimarisi:
+    - Haber Arayıcı: Güncel haber makalelerini bulur
+    - Haber Sentezleyici: Bilgileri analiz eder ve birleştirir
+    - Haber Özetleyici: Özlü, profesyonel özetler oluşturur
 
-- Real-time news search using DuckDuckGo
-- AP/Reuters-style summary generation
-- User-friendly Streamlit interface
+- DuckDuckGo kullanarak gerçek zamanlı haber araması
+- AP/Reuters tarzı özet oluşturma
+- Kullanıcı dostu Streamlit arayüzü
 
 
-### How to get Started?
+### Nasıl Başlanır?
 
-1. Clone the GitHub repository
+1. GitHub deposunu klonlayın
 ```bash
 git clone https://github.com/your-username/ai-news-processor.git
 cd awesome-llm-apps/ai_agent_tutorials/local_news_agent_openai_swarm
 ```
 
-2. Install the required dependencies:
+2. Gerekli bağımlılıkları yükleyin:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-3. Pull and Run Llama 3.2 using Ollama:
+3. Ollama kullanarak Llama 3.2'yi çekin ve çalıştırın:
 
 ```bash
-# Pull the model
+# Modeli çekin
 ollama pull llama3.2
 
-# Verify installation
+# Kurulumu doğrulayın
 ollama list
 
-# Run the model (optional test)
+# Modeli çalıştırın (isteğe bağlı test)
 ollama run llama3.2
 ```
 
-4. Create a .env file with your configurations:
+4. Yapılandırmalarınızla bir .env dosyası oluşturun:
 ```bash
 OPENAI_BASE_URL=http://localhost:11434/v1
 OPENAI_API_KEY=fake-key 
 ```
-5. Run the Streamlit app
+5. Streamlit uygulamasını çalıştırın
 ```bash
 streamlit run news_agent.py
 ```

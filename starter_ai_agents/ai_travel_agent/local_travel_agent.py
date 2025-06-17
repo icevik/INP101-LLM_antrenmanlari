@@ -4,61 +4,61 @@ from agno.tools.serpapi import SerpApiTools
 import streamlit as st
 from agno.models.ollama import Ollama
 
-# Set up the Streamlit app
-st.title("AI Travel Planner using Llama-3.2 ✈️")
-st.caption("Plan your next adventure with AI Travel Planner by researching and planning a personalized itinerary on autopilot using local Llama-3")
+# Streamlit uygulamasını ayarla
+st.title("Llama-3.2 Kullanan AI Seyahat Planlayıcı ✈️")
+st.caption("Yerel Llama-3 kullanarak otomatik olarak kişiselleştirilmiş bir seyahat planı oluşturun")
 
-# Get SerpAPI key from the user
-serp_api_key = st.text_input("Enter Serp API Key for Search functionality", type="password")
+# Kullanıcıdan SerpAPI anahtarını al
+serp_api_key = st.text_input("Arama işlevselliği için Serp API Anahtarını girin", type="password")
 
 if serp_api_key:
     researcher = Agent(
-        name="Researcher",
-        role="Searches for travel destinations, activities, and accommodations based on user preferences",
+        name="Araştırmacı",
+        role="Kullanıcı tercihlerine göre seyahat destinasyonları, aktiviteler ve konaklama yerleri arar",
         model=Ollama(id="llama3.2", max_tokens=1024),
         description=dedent(
             """\
-        You are a world-class travel researcher. Given a travel destination and the number of days the user wants to travel for,
-        generate a list of search terms for finding relevant travel activities and accommodations.
-        Then search the web for each term, analyze the results, and return the 10 most relevant results.
+        Sen birinci sınıf bir seyahat araştırmacısısın. Kullanıcının seyahat destinasyonu ve kaç gün seyahat etmek istediği verildiğinde,
+        ilgili seyahat aktiviteleri ve konaklama yerleri için arama terimleri oluştur.
+        Ardından her terim için web'de arama yap, sonuçları analiz et ve kullanıcıya en alakalı 10 sonucu döndür.
         """
         ),
         instructions=[
-            "Given a travel destination and the number of days the user wants to travel for, first generate a list of 3 search terms related to that destination and the number of days.",
-            "For each search term, `search_google` and analyze the results."
-            "From the results of all searches, return the 10 most relevant results to the user's preferences.",
-            "Remember: the quality of the results is important.",
+            "Kullanıcının seyahat destinasyonu ve kaç gün seyahat etmek istediği verildiğinde, önce o destinasyon ve gün sayısıyla ilgili 3 arama terimi oluştur.",
+            "Her arama terimi için `search_google` kullan ve sonuçları analiz et."
+            "Tüm aramaların sonuçlarından, kullanıcının tercihlerine en uygun 10 sonucu döndür.",
+            "Unutma: sonuçların kalitesi önemlidir.",
         ],
         tools=[SerpApiTools(api_key=serp_api_key)],
         add_datetime_to_instructions=True,
     )
     planner = Agent(
-        name="Planner",
-        role="Generates a draft itinerary based on user preferences and research results",
+        name="Planlayıcı",
+        role="Kullanıcı tercihleri ve araştırma sonuçlarına göre bir taslak seyahat planı oluşturur",
         model=Ollama(id="llama3.2", max_tokens=1024),
         description=dedent(
             """\
-        You are a senior travel planner. Given a travel destination, the number of days the user wants to travel for, and a list of research results,
-        your goal is to generate a draft itinerary that meets the user's needs and preferences.
+        Sen kıdemli bir seyahat planlayıcısısın. Kullanıcının seyahat destinasyonu, kaç gün seyahat etmek istediği ve bir araştırma sonuçları listesi verildiğinde,
+        amacın kullanıcının ihtiyaçlarını ve tercihlerini karşılayan bir taslak seyahat planı oluşturmaktır.
         """
         ),
         instructions=[
-            "Given a travel destination, the number of days the user wants to travel for, and a list of research results, generate a draft itinerary that includes suggested activities and accommodations.",
-            "Ensure the itinerary is well-structured, informative, and engaging.",
-            "Ensure you provide a nuanced and balanced itinerary, quoting facts where possible.",
-            "Remember: the quality of the itinerary is important.",
-            "Focus on clarity, coherence, and overall quality.",
-            "Never make up facts or plagiarize. Always provide proper attribution.",
+            "Kullanıcının seyahat destinasyonu, kaç gün seyahat etmek istediği ve bir araştırma sonuçları listesi verildiğinde, önerilen aktiviteleri ve konaklama yerlerini içeren bir taslak seyahat planı oluştur.",
+            "Seyahat planının iyi yapılandırılmış, bilgilendirici ve ilgi çekici olduğundan emin ol.",
+            "Mümkün olduğunca gerçekleri alıntılayarak, nüanslı ve dengeli bir seyahat planı sağladığından emin ol.",
+            "Unutma: seyahat planının kalitesi önemlidir.",
+            "Netlik, tutarlılık ve genel kaliteye odaklan.",
+            "Asla gerçekleri uydurma veya intihal yapma. Her zaman uygun atıf sağla.",
         ],
         add_datetime_to_instructions=True,
     )
 
-    # Input fields for the user's destination and the number of days they want to travel for
-    destination = st.text_input("Where do you want to go?")
-    num_days = st.number_input("How many days do you want to travel for?", min_value=1, max_value=30, value=7)
+    # Kullanıcının destinasyonu ve kaç gün seyahat etmek istediği için giriş alanları
+    destination = st.text_input("Nereye gitmek istiyorsunuz?")
+    num_days = st.number_input("Kaç gün seyahat etmek istiyorsunuz?", min_value=1, max_value=30, value=7)
 
-    if st.button("Generate Itinerary"):
-        with st.spinner("Processing..."):
-            # Get the response from the assistant
-            response = planner.run(f"{destination} for {num_days} days", stream=False)
+    if st.button("Seyahat Planı Oluştur"):
+        with st.spinner("İşleniyor..."):
+            # Asistanın yanıtını al
+            response = planner.run(f"{destination} için {num_days} gün", stream=False)
             st.write(response.content)

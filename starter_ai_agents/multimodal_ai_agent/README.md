@@ -1,39 +1,39 @@
-## 🧬 Multimodal AI Agent
+## 🧬 Çok Modlu Yapay Zeka Ajanı
 
-A Streamlit application that combines video analysis and web search capabilities using Google's Gemini 2.0 model. This agent can analyze uploaded videos and answer questions by combining visual understanding with web-search.
+Google'ın Gemini 2.0 modelini kullanarak video analizi ve web arama yeteneklerini birleştiren bir Streamlit uygulaması. Bu ajan, yüklenen videoları analiz edebilir ve görsel anlama ile web aramasını birleştirerek soruları yanıtlayabilir.
 
-### Features
+### Özellikler
 
-- Video analysis using Gemini 2.0 Flash
-- Web research integration via DuckDuckGo
-- Support for multiple video formats (MP4, MOV, AVI)
-- Real-time video processing
-- Combined visual and textual analysis
+- Gemini 2.0 Flash kullanarak video analizi
+- DuckDuckGo üzerinden web araştırma entegrasyonu
+- Birden fazla video formatı desteği (MP4, MOV, AVI)
+- Gerçek zamanlı video işleme
+- Görsel ve metinsel analiz kombinasyonu
 
-### How to get Started?
+### Nasıl Başlanır?
 
-1. Clone the GitHub repository
+1. GitHub deposunu klonlayın
 
 ```bash
 git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
 cd ai_agent_tutorials/multimodal_ai_agent
 ```
-2. Install the required dependencies:
+2. Gerekli bağımlılıkları yükleyin:
 
 ```bash
 pip install -r requirements.txt
 ```
-3. Get your Google Gemini API Key
+3. Google Gemini API Anahtarınızı alın
 
-- Sign up for an [Google AI Studio account](https://aistudio.google.com/apikey) and obtain your API key.
+- [Google AI Studio hesabı](https://aistudio.google.com/apikey) oluşturun ve API anahtarınızı alın.
 
-4. Set up your Gemini API Key as the environment variable
+4. Gemini API Anahtarınızı ortam değişkeni olarak ayarlayın
 
 ```bash
 GOOGLE_API_KEY=your_api_key_here
 ```
 
-5. Run the Streamlit App
+5. Streamlit Uygulamasını Çalıştırın
 ```bash
 streamlit run multimodal_agent.py
 ```
