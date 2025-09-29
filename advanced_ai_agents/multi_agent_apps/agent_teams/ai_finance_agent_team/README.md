@@ -23,18 +23,12 @@ cd advanced_ai_agents/multi_agent_apps/agent_teams/ai_finance_agent_team
 ```bash
 pip install -r requirements.txt
 ```
-
 3. OpenAI API Anahtarınızı alın
 
 - [OpenAI hesabı](https://platform.openai.com/) oluşturun (veya tercih ettiğiniz LLM sağlayıcısı) ve API anahtarınızı alın.
 - OpenAI API anahtarınızı bir ortam değişkeni olarak ayarlayın:
 ```bash
-export OPENAI_API_KEY='your-api-key-here'
-```
-
-4. AI Ajanlar ekibini çalıştırın
-```bash
-python3 finance_agent_team.py
+set OPENAI_API_KEY='your-openai-api-key-here'
 ```
 
 5. Web tarayıcınızı açın ve konsol çıktısında belirtilen URL'ye giderek oyun alanı arayüzü üzerinden AI ajanlar ekibiyle etkileşime geçin.
